@@ -35,6 +35,4 @@ log/
 Thumbs.db
 
 # Assets
-_ASSETS/*.png
-_ASSETS/*.jpg
 !_ASSETS/.gitkeep
