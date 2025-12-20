@@ -2,205 +2,230 @@
 
 ![OpenAUV Hero Banner](_ASSETS/hero_banner.png)
 
-# 🌊 OpenAUV Projesi
-### *Otonom Sualtı Araçları İçin Nihai Açık Kaynak Mühendislik Rehberi*
+# 🌊 OpenAUV: Derinliklerin Mimarları
+### *Otonom Sualtı Robotik Sistemleri İçin Gelişmiş Mühendislik Ekosistemi*
 
-[![Lisans: MIT](https://img.shields.io/badge/Lisans-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![ROS2](https://img.shields.io/badge/ROS2-Foxy/Humble-blue)](https://www.ros.org/)
-[![Python](https://img.shields.io/badge/Python-3.10+-brightgreen)](https://www.python.org/)
-[![Mühendislik](https://img.shields.io/badge/Durum-Geli%C5%9Ftirme-orange)](https://github.com/bahattinyunus/auv)
+[![Lisans: MIT](https://img.shields.io/badge/Lisans-MIT-E91E63.svg?style=for-the-badge&logo=mit-license&logoColor=white)](https://opensource.org/licenses/MIT)
+[![ROS2](https://img.shields.io/badge/ROS2-Foxy/Humble-2196F3.svg?style=for-the-badge&logo=ros&logoColor=white)](https://www.ros.org/)
+[![Python](https://img.shields.io/badge/Python-3.10+-4CAF50.svg?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Status](https://img.shields.io/badge/Durum-Aktif_Operasyon-FF9800.svg?style=for-the-badge&logo=statuspage&logoColor=white)](https://github.com/bahattinyunus/auv)
 
 ---
 
-**OpenAUV-Project**, sıfırdan bir Otonom Sualtı Aracı (AUV) geliştirmek isteyen mühendislik takımları, hobi meraklıları ve TEKNOFEST gibi yarışmalara hazırlanan öğrenciler için hazırlanmış kapsamlı bir açık kaynaklı mühendislik rehberidir.
+**OpenAUV**, sualtının acımasız ve öngörülemez dünyasında tam otonom egemenlik kurmak için tasarlanmış yüksek performanslı bir mühendislik dökümantasyon ve yazılım merkezidir. Bu proje, bir araçtan daha fazlası; derinlikleri anlamanın ve yönetmenin dijital anahtarıdır.
 
 > [!IMPORTANT]
-> **Deri̇nli̇klere Mühendi̇sli̇k İmzası:** Sualtı robotiği; mekanik, sızdırmazlık, elektronik ve yapay zeka gibi birçok disiplinin mikron düzeyindeki hassasiyetle dansıdır. Bu rehber, kağıt üzerindeki ilk çizgiden otonom görev algoritmasına kadar uzanan meşakkatli ama öğretici bir yol haritası sunar.
+> **OPERASYONEL MANTRA:** Sualtı robotiğinde hata payı yoktur. Mikron düzeyinde sızdırmazlık, milisaniye düzeyinde otonom karar ve tam fiziksel kararlılık... OpenAUV, kağıt üzerindeki ilk çizgiden operasyonel mükemmelliğe giden meşakkatli yolu profesyonelleştirir.
 
-[Dökümantasyon](#-komuta-merkezi) • [Katkıda Bulunma](CONTRIBUTING.md) • [Vizyon](#-vi̇zyon--manifi̇esto) • [GitHub](https://github.com/bahattinyunus/auv)
+[⚓ Dökümantasyon](#-komuta-merkezi-command-center) • [🤝 Katkıda Bulunma](CONTRIBUTING.md) • [🌌 Vizyon & Manifesto](#-vi̇zyon--manifi̇esto) • [🚀 Stratejik Yol Haritası](ROADMAP.md)
 
 </div>
 
+<br>
+
 ## 🌌 Vi̇zyon & Mani̇festo
 
-Sualtı dünyası, kara robotiğindeki geleneksel hatalardan çok daha acımasız bir geri bildirime sahiptir. Burada hata payı mutlak sıfıra yakındır. Bizim vizyonumuz, bu acımasız ortamda "yalnız kurtlara" dönüşen AUV'leri, en sağlam mühendislik temelleri üzerinde inşa etmektir.
+Sualtı dünyası, kara robotiğindeki geleneksel hatalardan çok daha acımasız bir geri bildirime sahiptir. Burada fizik kuralları pazarlık kabul etmez. Bizim vizyonumuz, bu karanlık ve yüksek basınçlı ortamda "yalnız kurtlara" dönüşen AUV'leri, en sarsılmaz mühendislik temelleri üzerinde inşa etmektir.
 
-*   **Hidrosferde Var Olma Mücadelesi:** Sadece su geçirmeyen bir metal tüp değil, akışkanla mücadele eden hidrodinamik bir form.
-*   **Dijital İkiz:** İlk alüminyum bloğu tornaya sokmadan önce, aracın dijital dünyada binlerce kez dalması.
-*   **Otonom Egemenlik:** Dış müdahale olmadan, verileri derinliklerde işleyip karar verebilen bir mühendislik aklı.
+*   **🔱 Hidrosferde Var Olma Mücadelesi:** Sadece su geçirmeyen bir tüp değil, akışkanla uyum içinde dans eden hidrodinamik bir form.
+*   **🧩 Dijital İkiz Paradigması:** Gerçek dünyada tek bir vida sıkılmadan önce, dijital evrende binlerce saatlik operasyon tecrübesi.
+*   **🧠 Otonom Egemenlik:** Dış müdahaleden bağımsız, veriyi kaynağında işleyip kritik kararlar verebilen yapay zeka aklı.
 
 ---
 
-## 🏗️ Mühendi̇sli̇k Analizi (Deep-Dive)
+## 🏗️ Mühendi̇sli̇k Analizi (The Core Pillars)
 
-OpenAUV'nin tasarım felsefesi üç ana sütun üzerine inşa edilmiştir:
+OpenAUV'nin mimari DNA'sı üç sarsılmaz sütun üzerine kurulmuştur:
 
-1.  **Hassasiyet (Precision):** Mekanik sızdırmazlıkta mikron düzeyinde toleranslar.
-2.  **Yedeklilik (Redundancy):** Kritik sistemlerde (İşlemci, Güç) yedekli mimari ile hata anında hayatta kalma.
-3.  **Otonomi (Autonomy):** ROS 2 tabanlı, sensör füzyonlu karar mekanizması.
+> [!TIP]
+> **Hassasiyet (Precision):** Mekanik sızdırmazlıkta mikron düzeyinde toleranslar ve CNC hassasiyetinde üretim disiplini.
+> 
+> **Yedeklilik (Redundancy):** Kritik sistemlerde (İşlemci, Güç, Haberleşme) yedekli mimari ile en zorlu arıza anında bile hayatta kalma ve eve dönüş garantisi.
+> 
+> **Otonomi (Autonomy):** ROS 2 tabanlı, ileri seviye sensör füzyonu ve düşük gecikmeli karar mekanizması.
 
 ---
 
 ## 🛡️ Donanım Ekosi̇stemi̇ (Hardware Ecosystem)
 
-| Bileşen | Tercih | Fonksiyon | Neden? |
-| :--- | :--- | :--- | :--- |
-| **Ana İşlemci** | NVIDIA Jetson Orin | Yapay Zeka & Algı | Gerçek zamanlı YOLOv11 ve SLAM performansı. |
-| **Alt Seviye Kontrolcü** | Pixhawk 6C | Alt Seviye Kontrol | EKF (Genişletilmiş Kalman Filtresi) ve kararlı PID döngüleri. |
-| **İticiler** | BlueRobotics T200 | İtki Sistemi | Güvenilir itki ve sualtı dayanıklılığı. |
-| **Görüntüleme** | Stereo Kamera | Derinlik Algılama | Sualtı mesafesi tayini ve nesne tanıma. |
-| **Sensörler** | DVL + IMU + Barometre | Lokalizasyon | GPS'siz ortamda santimetrik konumlandırma. |
+<table align="center">
+  <thead>
+    <tr>
+      <th>Bileşen</th>
+      <th>Tercih Edilen Teknoloji</th>
+      <th>Stratejik Fonksiyon</th>
+      <th>Mühendislik Tercihi (Rationale)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>🧠 Ana İşlemci</strong></td>
+      <td>NVIDIA Jetson Orin</td>
+      <td>Yapay Zeka & Algı</td>
+      <td>Gerçek zamanlı YOLOv11 ve 3D SLAM için GPU hızlandırmalı performans.</td>
+    </tr>
+    <tr>
+      <td><strong>🧭 Kontrol Birimi</strong></td>
+      <td>Pixhawk 6C</td>
+      <td>Alt Seviye Kontrol</td>
+      <td>EKF3 (Genişletilmiş Kalman Filtresi) ve sarsılmaz PID kararlılığı.</td>
+    </tr>
+    <tr>
+      <td><strong>🚀 İticiler</strong></td>
+      <td>BlueRobotics T200</td>
+      <td>Vektörel İtki</td>
+      <td>Yüksek verimlilik, sualtı dayanıklılığı ve kanıtlanmış güvenilirlik.</td>
+    </tr>
+    <tr>
+      <td><strong>📸 Görsel Algı</strong></td>
+      <td>Stereo/Sonar Kamera</td>
+      <td>3D Derinlik</td>
+      <td>Sualtındaki optik bozulmaları minimalize eden derinlik tayini.</td>
+    </tr>
+    <tr>
+      <td><strong>📡 Konumlandırma</strong></td>
+      <td>DVL + IMU + Baro</td>
+      <td>Lokalizasyon</td>
+      <td>GPS'siz derinliklerde santimetrik doğrulukla "Dead Reckoning".</td>
+    </tr>
+  </tbody>
+</table>
 
 ---
 
 ## 📑 Komuta Merkezi (Command Center)
 
-Sualtı robotiği; mekanik, sızdırmazlık, elektronik, kontrol ve yapay zeka gibi birçok disiplini bir araya getirir. OpenAUV, bu karmaşık süreci "Dominion" mimarisi ile yönetilebilir parçalara ayırır.
+Karmaşıklığı yönetmek için projeyi "Dominion" (Hükümranlık) katmanlarına böldük. Her katman, kendi disiplininde bir mükemmellik odağıdır.
 
-<table align="center" width="100%">
-  <tr>
-    <td align="center" width="50%">
-      <a href="DOMINION_MECHANICAL/README.md">
-        <h3>🏗️ Mekanik</h3>
-        <p>Gövde tasarımı, sızdırmazlık teknikleri ve itki sistemleri.</p>
-      </a>
-    </td>
-    <td align="center" width="50%">
-      <a href="DOMINION_ELECTRONICS/README.md">
-        <h3>⚡ Elektronik</h3>
-        <p>Sensör füzyonu, güç dağıtımı ve işlemci mimarisi.</p>
-      </a>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <a href="DOMINION_SOFTWARE/README.md">
-        <h3>💻 Yazılım</h3>
-        <p>ROS 2 entegrasyonu, SLAM ve AI destekli otonomi.</p>
-      </a>
-    </td>
-    <td align="center" width="50%">
-      <a href="DOMINION_MISSION/README.md">
-        <h3>🏆 Görev</h3>
-        <p>Yarışma stratejileri, görev planlama ve raporlama.</p>
-      </a>
-    </td>
-  </tr>
-</table>
+<div align="center">
+
+| 🏗️ MEKANİK | ⚡ ELEKTRONİK |
+| :--- | :--- |
+| [İncele](DOMINION_MECHANICAL/README.md) | [İncele](DOMINION_ELECTRONICS/README.md) |
+| Gövde tasarımı, sızdırmazlık analizleri, CFD (Akışkanlar Dinamiği) ve itki sistemleri. | Sensör füzyonu, güç yönetimi, EMI izolasyonu ve işlemci mimarisi. |
+
+| 💻 YAZILIM | 🏆 GÖREV |
+| :--- | :--- |
+| [İncele](DOMINION_SOFTWARE/README.md) | [İncele](DOMINION_MISSION/README.md) |
+| ROS 2 düğümleri, CV/AI entegrasyonu, SLAM ve kontrol algoritmaları. | Yarışma stratejileri, operasyonel kontrol listeleri ve fail-safe protokolleri. |
+
+</div>
 
 ---
 
-## 🎯 Mi̇syon Beyanı (Mission Statement)
-Geleceğin sualtı teknolojilerini demokratikleştirmek ve mühendislik topluluklarına sağlam bir temel sunmak. Bizim görevimiz, derinliklerdeki karmaşıklığı açık kaynaklı çözümlerle basitleştirmektir.
+## 🛰️ Tactical Architecture (Sistem Mimarisi)
 
----
-
-## 🛰️ Sistem Mi̇mari̇si̇ (Tactical Architecture)
-
-Aşağıdaki diyagram, OpenAUV'nin donanım ve yazılım katmanları arasındaki otonom senkronizasyonu temsil eder:
+Aşağıdaki diyagram, OpenAUV'nin donanım ve yazılım katmanları arasındaki otonom senkronizasyonu ve veri akışını temsil eder:
 
 ```mermaid
 graph TD
-    subgraph "Algılama Katmanı (Sensing)"
-        IMU[BNO055 IMU] --> KF[Kalman Filtresi]
-        PRS[Basınç Sensörü] --> KF
-        DVL[DVL Sonar] --> KF
+    subgraph "Sensing Layer (Algılama)"
+        IMU["BNO055 IMU"] --> KF["Kalman Filtresi"]
+        PRS["Barometre (30 Bar)"] --> KF
+        DVL["DVL Sonar Scan"] --> KF
     end
 
-    subgraph "Otonom Beyin (ROS 2)"
-        KF --> SLAM[Konumlandırma ve Haritalama]
-        CAM[Görsel Algı] --> YOLO[YZ Nesne Tanıma]
-        YOLO --> SM[Durum Makinesi / Görev Planlayıcı]
+    subgraph "The Brain-Core (ROS 2 / AI)"
+        KF --> SLAM["EKF-SLAM Map"]
+        CAM["Dual Stereo Vision"] --> YOLO["YOLOv11 Target Detect"]
+        YOLO --> SM["State Machine Control"]
         SLAM --> SM
     end
 
-    subgraph "Eylem Katmanı (Action)"
-        SM --> PID[PID Kontrolcü]
-        PID --> THR[İtici Matrisi]
-        SM --> ACT[Eyleyiciler / Payload]
+    subgraph "Action Layer (Eylem)"
+        SM --> PID["Precise PID Control"]
+        PID --> THR["Vectored Thruster Matrix"]
+        SM --> ACT["Scientific Payload / Grabber"]
     end
 
-    style SM fill:#2d3436,stroke:#0984e3,stroke-width:2px,color:#fff
-    style YOLO fill:#2d3436,stroke:#00cec9,stroke-width:2px,color:#fff
-    style THR fill:#2d3436,stroke:#d63031,stroke-width:2px,color:#fff
+    style SM fill:#102233,stroke:#0984e3,stroke-width:3px,color:#fff
+    style YOLO fill:#102233,stroke:#00cec9,stroke-width:3px,color:#fff
+    style THR fill:#102233,stroke:#d63031,stroke-width:3px,color:#fff
+    linkStyle default stroke:#636e72,stroke-width:1px
 ```
 
 ---
 
-## 📊 Sistem Durum Matri̇si̇ (Status Matrix)
+## 📊 Sistem Durum Matri̇si̇ (Operational Status)
 
-| Alt Sistem | Durum | Mühendislik Odağı | Teknoloji Yığını |
+| Alt Sistem | Küresel Durum | Teknik Odak | Teknoloji Katmanı |
 | :--- | :---: | :--- | :--- |
-| **Mekanik** | `DAĞITILDI` | Hidrodinamik & Sızdırmazlık | Al-6061 / CNC |
-| **Elektronik** | `KARARLI` | Güç & Gürültü İzolasyonu | Jetson / Pixhawk |
-| **Yazılım** | `AKTİF` | ROS 2 / CV / Sensör Füzyonu | Python / C++ / ROS2 |
-| **Görev** | `HAZIR` | Stratejik Manevralar | YZ Stratejisi |
+| **Mekanik** | `⚓ DAĞITILDI` | Dinamik Basınç Analizi | Al-6061 / CNC / O-Ring |
+| **Elektronik** | `⚡ KARARLI` | Sinyal Temizliği | NVIDIA / Pixhawk / BMS |
+| **Yazılım** | `💻 AKTİF` | Gerçek Zamanlı Otonomi | Python / C++ / ROS 2 / YZ |
+| **Görev** | `🏆 HAZIR` | Stratejik Karar Verme | Mission Planner / Fail-Safe |
 
 ---
 
-## 🗺️ Strateji̇k Yol Hari̇tası (2025 Vizyonu)
+## 🗺️ Gelişim Zaman Çizelgesi (Strategic Roadmap)
 
 ```mermaid
 timeline
-    title OpenAUV Gelişim Yol Haritası
-    2024 Ç4 : Repo Başlatıldı : Dominion Mimarisi : Altyapı Kurulumu
-    2025 Ç1 : Teknik Manifesto : ROS 2 Çekirdek Entegrasyonu : Sensör Füzyonu
-    2025 Ç2 : İleri SLAM : Dijital İkiz Simülasyonu : YZ Destekli Nesne Kurtarma
-    2025 Ç3 : Çoklu Ajan Sürü Desteği : Derin Deniz Uzun Menzilli Görev : Küresel İşbirliği
+    title OpenAUV Evolution Journey
+    2024 Final : Temeller Atıldı : Dominion Mimarisi Kuruldu : Teknik Manifesto Yayınlandı
+    2025 Q1 : Sensör Füzyonu : ROS 2 Core Optimizasyonu : EKF Navigasyon Testleri
+    2025 Q2 : Yapay Zeka Devrimi : YOLOv11 ile Otonom Nesne Tanıma : Dijital İkiz Simülasyonu
+    2025 Q3 : Derin Deniz Operasyonları : 300 Metre Basınç Testi : Sürü (Swarm) İletişimi
 ```
 
 ---
 
-## 🛠️ Kurulum ve Dağıtım (Quick Start)
+## 🛠️ Hızlı Dağıtım (Quick Deployment)
 
-OpenAUV çalışma alanını klonlayın ve ROS 2 ortamını hazırlayın:
+OpenAUV ekosistemini dakikalar içinde hazır hale getirin:
 
 ```bash
-# Repo'yu klonlayın
+# 1. Mühendislik kalesini klonlayın
 git clone https://github.com/bahattinyunus/auv.git
 
-# Bağımlılıkları kontrol edin
+# 2. Bağımlılık matrisini yükleyin
 rosdep install --from-paths . --ignore-src -r -y
 
-# Colcon ile derleyin
-colcon build --packages-select openauv
+# 3. Colcon ile çekirdeği inşa edin
+colcon build --symlink-install
 
-# Ortamı yükleyin
+# 4. Operasyonel çevreyi yükleyin
 source install/setup.bash
 ```
 
 ---
 
-## 📖 Tekni̇k Sözlük & SSS (Glossary & FAQ)
+## 📖 Teknik Kütüphane & SSS
 
-### Sualtı Robotik Terimleri
-- **WTE (Watertight Enclosure):** Elektroniklerin bulunduğu su geçirmez hazne.
-- **Negatif/Pozitif Batmazlık:** Aracın batma veya yüzme eğilimi. Bizim hedefimiz her zaman "Nötr Batmazlık" (Neutral Buoyancy).
-- **Ölü Hesaplama (Dead Reckoning):** Sadece iç sensörlerle (IMU, DVL) yapılan konum tahmini.
-- **Faydalı Yük (Payload):** Aracın taşıdığı görev odaklı ekstra donanımlar (Robot kol, sonar, kamera).
+<details>
+<summary>⚓ Kritik Sualtı Robotik Terimleri (Genişletmek için tıklayın)</summary>
 
-### Sıkça Sorulan Sorular
-**S: Neden ROS 2 tercih edildi?**  
-C: Modülerlik ve "Veri Dağıtım Servisi" (DDS) sayesinde farklı sensör düğümlerinin güvenilir bir şekilde haberleşmesi için.
+- **WTE (Watertight Enclosure):** Elektronik kalbin suyla temasını kesen, basınç dayanımlı hücre.
+- **Nötr Batmazlık (Neutral Buoyancy):** Aracın su içinde ne battığı ne çıktığı, askıda kaldığı mükemmel mühendislik dengesi.
+- **Dead Reckoning:** Dış referans olmadan, sadece ivmelenme ve hız verileriyle yapılan kör uçuş navigasyonu.
+- **Cavitation:** İticilerde oluşan ve verimi düşüren mikro hava kabarcıkları.
+</details>
 
-**S: Araç ne kadar derine inebilir?**  
-C: Standart tasarımımız 100 metre basınca dayanıklıdır. Özel modifikasyonlarla bu 300 metreye kadar çıkarılabilir.
+<details>
+<summary>❓ Sıkça Sorulan Sorular</summary>
+
+**S: Neden C++ yerine yoğunlukla Python kullanılıyor?**  
+C: ROS 2 katmanında hızlı prototipleme ve yüksek seviyeli AI algoritmaları için Python; düşük seviyeli kritik kontrol döngüleri için ise C++ hibrit yapısını kullanıyoruz.
+
+**S: Sızdırmazlık güvenliğini nasıl sağlıyorsunuz?**  
+C: Basınç altında kendini mühürleyen çift katmanlı O-Ring dizilimi ve hazne içi vakum testi ile.
+</details>
 
 ---
 
 <div align="center">
   <h3>🌊 Deri̇nli̇kler Seni̇ Çağırıyor...</h3>
-  <sub>Sualtı Robotiğinin Geleceği İçin İnşa Edildi. Tutkuyla İnşa Edildi. Egemenlik İçin İnşa Edildi.</sub>
+  <sub>Sualtı Robotiğinin Geleceği İçin, Tutku ve Egemenlik Odaklı İnşa Edildi.</sub>
   <br>
-  <sub>Mühendislik standartlarımız için [EXCELLENCE.md](EXCELLENCE.md) dosyasını inceleyin.</sub>
+  <sub>Mühendislik Standartlarımız: [EXCELLENCE.md](EXCELLENCE.md)</sub>
   <br><br>
-  <img src="https://img.shields.io/badge/OpenAUV-Project-blue?style=for-the-badge&logo=anchor&logoColor=white" alt="Footer">
+  <img src="https://img.shields.io/badge/OpenAUV-Command_Center-2196F3?style=for-the-badge&logo=anchor&logoColor=white" alt="Footer">
 </div>
 
 ---
 
 <div align="center">
-  <sub>Tüm hakları OpenAUV topluluğuna aittir. Her türlü Issue, hata bildirimi ve katkı için kapımız açık.</sub>
+  <sub>Tüm hakları OpenAUV Topluluğuna aittir. Operasyonel mükemmellik her mühendisin hakkıdır.</sub>
   <br>
-  <sub>Mavi Vatan'da ❤️ ile üretildi</sub>
+  <sub>Mavi Vatan'da ❤️ ile tasarlandı.</sub>
 </div>
