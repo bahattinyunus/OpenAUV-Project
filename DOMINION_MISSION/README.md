@@ -21,4 +21,12 @@ Havacılık disiplininde operasyon yönetimi:
 - [ ] **Veri**: SD kart formatlandı mı ve telemetri bağlantısı var mı?
 
 ---
+
+## 🔱 4. Deri̇n Deni̇z Egemenliği (Strategic Objectives)
+OpenAUV için görev, sadece parkuru tamamlamak değil, egemenlik alanını otonom olarak genişletmektir.
+- **Kesintisiz Otonomi**: Manuel müdahale olmadan 12+ saat operasyon kabiliyeti.
+- **Akustik Görünmezlik**: Motor gürültüsünü minimize eden akışkan dinamiği.
+- **Veri Güvenliği**: Sualtı iletişiminde uçtan uca şifreleme ve otonom veri imha protokolleri.
+
+---
 *OpenAUV Engineering Standard - Strategic Mission Division*
