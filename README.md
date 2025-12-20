@@ -17,7 +17,12 @@
 > [!IMPORTANT]
 > **OPERASYONEL MANTRA:** Sualtı robotiğinde hata payı yoktur. Mikron düzeyinde sızdırmazlık, milisaniye düzeyinde otonom karar ve tam fiziksel kararlılık... OpenAUV, kağıt üzerindeki ilk çizgiden operasyonel mükemmelliğe giden meşakkatli yolu profesyonelleştirir.
 
-[⚓ Dökümantasyon](#-komuta-merkezi-command-center) • [🤝 Katkıda Bulunma](CONTRIBUTING.md) • [🌌 Vizyon & Manifesto](#-vi̇zyon--manifi̇esto) • [🚀 Stratejik Yol Haritası](ROADMAP.md)
+[⚓ Dökümantasyon](#-komuta-merkezi-command-center) • [Katkıda Bulunma](CONTRIBUTING.md) • [Vizyon](#-vi̇zyon--manifi̇esto) • [Strateji](ROADMAP.md) • [Standartlar](EXCELLENCE.md)
+
+---
+
+### 🛠️ Teknolojik Altyapı (Fast-Stack)
+`C++ / ROS 2` • `Python / PyTorch` • `OpenCV / YOLOv11` • `NVIDIA CUDA` • `SolidWorks` • `Ansys Fluent`
 
 </div>
 
@@ -146,14 +151,28 @@ graph TD
 
 ---
 
-## 📊 Sistem Durum Matri̇si̇ (Operational Status)
+## 📊 Operasyonel Sistem Sağlığı (Simulated System Health)
 
-| Alt Sistem | Küresel Durum | Teknik Odak | Teknoloji Katmanı |
-| :--- | :---: | :--- | :--- |
-| **Mekanik** | `⚓ DAĞITILDI` | Dinamik Basınç Analizi | Al-6061 / CNC / O-Ring |
-| **Elektronik** | `⚡ KARARLI` | Sinyal Temizliği | NVIDIA / Pixhawk / BMS |
-| **Yazılım** | `💻 AKTİF` | Gerçek Zamanlı Otonomi | Python / C++ / ROS 2 / YZ |
-| **Görev** | `🏆 HAZIR` | Stratejik Karar Verme | Mission Planner / Fail-Safe |
+<div align="center">
+
+| Alt Sistem | Durum | Yük | Kritik Seviye |
+| :--- | :---: | :---: | :---: |
+| **Gövde/Basınç** | `⚓ GÜVENLİ` | 1.2 Bar | [][][][][][][][][][] %12 |
+| **Enerji/Batarya** | `⚡ AKTİF` | 16.4V | [###########---] %85 |
+| **İşlemci (Jetson)** | `🧠 NOMİNAL` | 34% | [####----------] %34 |
+| **Sızdırmazlık** | `�️ TAM` | 0% Nem | [--------------] %0 |
+
+</div>
+
+---
+
+## 🔬 Mühendi̇sli̇k Standartları & Protokoller
+
+OpenAUV, akademik disiplin ve saha tecrübesinin birleşimidir. Tüm operasyonlarımız şu temel dökümanlar ışığında yürütülür:
+
+- **[💎 Mükemmeliyet Manifestosu (EXCELLENCE.md)](EXCELLENCE.md)**: Mühendislik kalite standartlarımız ve tasarım felsefemiz.
+- **[🧪 Sızdırmazlık Testi Protokolü (_PROTOCOLS)](_PROTOCOLS/SIZDIRMAZLIK_TESTI.md)**: Dalış öncesi kritik basınç ve sızdırmazlık kontrol prosedürleri.
+- **[📡 Sensör Kalibrasyon Rehberi](#)**: (Hazırlanıyor) IMU ve Pusula için saha kalibrasyon adımları.
 
 ---
 
