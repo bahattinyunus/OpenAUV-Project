@@ -1,28 +1,27 @@
-# DOMINION: MECHANICAL 🏗️
+# DOMINION: MEKANİK 🏗️
 
-![Mechanical Banner](../_ASSETS/mechanical_banner.png)
+![Mekanik Banner](../_ASSETS/mechanical_banner.png)
 
-Sualtı dünyasında tasarım sadece görünüş değildir, doğrudan fiziksel hayatta kalma meselesidir.
+Sualtı dünyasında tasarım sadece görünüş değildir, doğrudan fiziksel hayatta kalma meselesidir. Mekanik Dominion, OpenAUV'nin fiziksel formunu ve direncini temsil eder.
 
-## 🌀 1. Kavramsal Tasarım ve CFD
-Fiziksel üretime geçmeden önce aracın dijital dünyada binlerce kez dalması gerekir.
-- **Gazebo Mimarisi**: Otonom davranışların ve çarpışma fiziklerinin testi.
-- **Ansys Fluent (CFD)**: Suyun yoğun direnci (drag) ve motor itki verimliliği analizleri. Doğru bir CFD analizi, batarya ömrünü iki katına çıkarabilir.
+## 🌊 1. Gövde Tasarımı (Pressure Hull)
+Basınçlı kap tasarımı, en derin noktalarda bile içerideki hassas elektronikleri korumalıdır:
+- **Ansys Fluent (CFD)**: Akışkanlar dinamiği analizleri ile sürüklenme kuvvetlerinin (Drag) minimize edilmesi.
+- **Malzeme Seçimi**: Alüminyum 6000 serisi (hafif ve dayanıklı), Akrilik (görsel denetim sağlar) ve Polikarbonat.
 
-## 🏗️ 2. Gövde ve Yapısal Elemanlar
-Basınç ve korozyona karşı zırh inşası:
-- **Alüminyum (6000-7000 Serisi)**: Yüksek mukavemet ve mükemmel ısı iletimi sayesinde gövdeyi bir radyatör olarak kullanma imkanı.
-- **Akrilik & Polikarbonat**: Optik pencereler için vazgeçilmezdir ancak basınç altında "gevrek" davranırlar; kalınlık hesaplamaları kritiktir.
-- **Kurbanlık Anotlar**: Tuzlu suyun yıkıcı etkisinden (galvanik korozyon) korunmak için hayati önem taşır.
+## 🛡️ 2. Sızdırmazlık Teknikleri
+Su sızıntısı; bir olasılık değil, yönetilmesi gereken bir risktir:
+- **O-Ring Kanalları**: Radyal ve aksiyel sızdırmazlık hesaplamaları ile çift katmanlı koruma.
+- **WTE (Su Geçirmez Hazne)**: Kablo geçiş rakorları ve epoksi döküm teknikleri (Potting).
 
-## ⚖️ 3. Statik Kararlılık
-Hacı yatmaz etkisi:
-- **CB vs CG**: Kaldırma Merkezi (CB), her zaman Ağırlık Merkezi'nin (CG) üzerinde yer almalıdır.
-- **Pozitif Batmazlık**: Güç kesintisi durumunda aracın pasif olarak yüzeye çıkmasını sağlar.
+## ⚖️ 3. Statik Denge ve Batmazlık
+Aracın su altında dengeli durması, yazılımın yükünü %50 azaltır:
+- **Yüzme Merkezi (CB) vs Ağırlık Merkezi (CG)**: Pozitif stabilite için CB noktasının CG'den yukarıda olması şarttır.
+- **Nötr Batmazlık**: Aracın su altında askıda kalabilmesi için ağırlık-hacim optimizasyonu.
 
-## ⚙️ 4. İtki Sistemi (Thruster Configuration)
-- **Serbestlik Derecesi (DoF)**: 4-DoF, 6-DoF veya 8-DoF motor dizilimleri.
-- **Vektörel Dizilim**: Manevra kabiliyetini artırmak için motorların açılı yerleşimi.
+## 🚀 4. İtki Sistemi (Thruster Configuration)
+- **Serbestlik Derecesi (DoF)**: 4, 6 veya 8 motorlu vektörel dizilimler.
+- **Vektörel Dizilim**: Yatay ve dikey yönde maksimum manevra kabiliyeti.
 
 ---
-*OpenAUV Engineering Standard - Mechanical Design Division*
+*OpenAUV Mühendislik Standartları - Mekanik Tasarım Bölümü*

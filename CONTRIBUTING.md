@@ -1,26 +1,35 @@
-# Contributing to OpenAUV 🌊
+# 🤝 OpenAUV Katkıda Bulunma Rehberi
 
-First off, thank you for considering contributing to OpenAUV! It's people like you that make OpenAUV such a great tool.
+OpenAUV topluluğuna hoş geldiniz! Bu proje, sualtı robotiği alanında açık kaynaklı bir mühendislik mirası bırakmak için var. Sizin katkılarınız, projenin derinliklerdeki başarısını belirleyecek.
 
-## How Can I Contribute?
+## 🚀 Nasıl Katkıda Bulunabilirsiniz?
 
-### Reporting Bugs
-- Use a clear and descriptive title.
-- Describe the exact steps which reproduce the problem.
-- Explain which behavior you expected to see and why.
+### 1. Hata Bildirimi (Bug Reports)
+Eğer bir hata bulursanız veya bir şeylerin ters gittiğini fark ederseniz, lütfen GitHub üzerinden bir **Issue** açın. Hatanın nasıl tekrarlanacağını ve beklenen sonucu net bir şekilde açıklayın.
 
-### Suggesting Enhancements
-- Explain the behavior you would like to see and why.
-- Provide specific examples to demonstrate the steps.
+### 2. Yeni Özellik Önerileri (Feature Requests)
+"Şu özellik olsa harika olurdu" dediğiniz her fikir bizim için değerlidir. Önerileriniz için yine GitHub **Issue** sistemini kullanabilirsiniz.
 
-### Pull Requests
-- Follow the existing code style.
-- Make sure your changes don't break existing functionality.
-- Write a clear and concise description of your changes.
+### 3. Kod ve Dökümantasyon Katkısı (Pull Requests)
+Kod yazarak veya dökümantasyonu iyileştirerek doğrudan katkıda bulunabilirsiniz:
+1.  Projeyi **Fork**layın.
+2.  Yeni bir **Feature Branch** oluşturun (`git checkout -b feature/harika-ozellik`).
+3.  Değişikliklerinizi yapın ve **Commit**leyin (`git commit -m 'Yeni özellik eklendi'`).
+4.  Branch'inizi **Push**layın (`git push origin feature/harika-ozellik`).
+5.  Bir **Pull Request** açın.
 
-## Style Guide
-- Use professional and technical Turkish for documentation.
-- Follow PEP8 for Python code.
-- Use explicit and descriptive variable names.
+---
 
-Together, we're building the future of underwater exploration! 🚀
+## 🎨 Stil Rehberi
+
+- **Türkçe Karakterler**: Dökümantasyonda düzgün Türkçe kullanımına özen gösterin.
+- **Python**: PEP 8 standartlarına uyun.
+- **C++**: Google C++ Style Guide standartlarını takip edin.
+- **Dökümantasyon**: Her yeni özellik mutlaka README içerisine veya ilgili Dominion klasörüne işlenmelidir.
+
+---
+
+## ⚖️ Topluluk Etiği
+Katkıda bulunurken lütfen [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) içerisindeki kurallara uyun. Profesyonel, saygılı ve yardımcı bir tutum sergilemek projemizin temel taşıdır.
+
+Yardımlarınız için şimdiden teşekkürler! 🌊🚀

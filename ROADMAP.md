@@ -1,4 +1,4 @@
-# 🎯 OpenAUV Strategic Roadmap 2025
+# 🎯 OpenAUV Stratejik Yol Haritası 2025
 
 OpenAUV, sadece bir su altı aracı değil; suyun altındaki varlığımızı otonom bir mühendislik disiplinine dönüştürme vizyonudur. Aşağıda, 2025 yılına kadar olan stratejik gelişim yolculuğumuz yer almaktadır.
 
@@ -23,21 +23,21 @@ AUV'lerin sadece gözlem yapması değil, nesne taşıma ve kurtarma görevlerin
 
 ---
 
-## 📅 Roadmap Timeline
+## 📅 Roadmap Zaman Çizelgesi
 
 ### FAZ 1: Altyapı ve Temel (Tamamlandı)
 - ✅ Dominion mimarisi kurulumu.
 - ✅ ROS 2 temel paket yapılandırması.
 - ✅ Teknik manifestonun yayınlanması.
 
-### FAZ 2: İleri Sensör Füzyonu (2025 Q1)
-- [ ] EKF (Extended Kalman Filter) optimizasyonu.
+### FAZ 2: İleri Sensör Füzyonu (2025 Ç1)
+- [ ] EKF (Genişletilmiş Kalman Filtresi) optimizasyonu.
 - [ ] DVL ve Görsel Odometri füzyonu.
 - [ ] Akustik modem desteği.
 
-### FAZ 3: Otonomi ve Algı (2025 Q2)
+### FAZ 3: Otonomi ve Algı (2025 Ç2)
 - [ ] YOLOv11 ile su altı nesne tanıma.
-- [ ] 3D SLAM (Stereo Camera & Sonar).
+- [ ] 3D SLAM (Stereo Kamera & Sonar).
 - [ ] Dinamik engel sakınma (Obstacle Avoidance).
 
 ---
@@ -49,5 +49,5 @@ OpenAUV, bireysel kahramanlar yerine kolektif bir mühendislik aklına inanır. 
 
 ---
 <div align="center">
-  <img src="https://img.shields.io/badge/Strategic-Roadmap-black?style=for-the-badge&logo=target" alt="Roadmap">
+  <img src="https://img.shields.io/badge/Stratejik-Yol_Haritasi-black?style=for-the-badge&logo=target" alt="Roadmap">
 </div>

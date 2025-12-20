@@ -1,28 +1,40 @@
-# OpenAUV Code of Conduct
+# 📜 OpenAUV Davranış Kuralları
 
-## Our Pledge
-In the interest of fostering an open and welcoming environment, we as contributors and maintainers pledge to making participation in our project and our community a harassment-free experience for everyone, regardless of age, body size, disability, ethnicity, gender identity and expression, level of experience, nationality, personal appearance, race, religion, or sexual identity and orientation.
+## Taahhüdümüz
 
-## Our Standards
-Examples of behavior that contributes to creating a positive environment include:
-* Using welcoming and inclusive language
-* Being respectful of differing viewpoints and experiences
-* Gracefully accepting constructive criticism
-* Focusing on what is best for the community
-* Showing empathy towards other community members
+Açık ve misafirperver bir ortam sağlamak amacıyla, bizler katılımcılar ve yöneticiler olarak, projemize ve topluluğumuza katkıda bulunmayı; yaş, vücut ölçüsü, engel durumu, etnik köken, cinsiyet kimliği ve ifadesi, deneyim düzeyi, uyruk, kişisel görünüm, ırk, din veya cinsel kimlik ve yönelimden bağımsız olarak herkes için tacizden ari bir deneyim haline getirmeyi taahhüt ediyoruz.
 
-Examples of unacceptable behavior by participants include:
-* The use of sexualized language or imagery and unwelcome sexual attention or advances
-* Trolling, insulting/derogatory comments, and personal or political attacks
-* Public or private harassment
-* Publishing others' private information, such as a physical or electronic address, without explicit permission
-* Other conduct which could reasonably be considered inappropriate in a professional setting
+## Standartlarımız
 
-## Our Responsibilities
-Project maintainers are responsible for clarifying the standards of acceptable behavior and are expected to take appropriate and fair corrective action in response to any instances of unacceptable behavior.
+Olumlu bir ortam oluşturmaya yardımcı olan davranış örnekleri şunlardır:
 
-## Enforcement
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported by contacting the project team at [EMAIL]. All complaints will be reviewed and investigated and will result in a response that is deemed necessary and appropriate to the circumstances.
+*   Cana yakın ve kapsayıcı bir dil kullanmak
+*   Farklı görüşlere ve deneyimlere saygılı olmak
+*   Yapıcı eleştirileri nezaketle kabul etmek
+*   Topluluğun yararına olan şeylere odaklanmak
+*   Diğer topluluk üyelerine karşı empati göstermek
+
+Kabul edilemez davranış örnekleri şunlardır:
+
+*   Cinselleştirilmiş dil veya görsellerin kullanımı ve istenmeyen cinsel ilgi veya yaklaşımlar
+*   Trolleme, aşağılayıcı/küçümseyici yorumlar ve kişisel ya da siyasi saldırılar
+*   Açık veya gizli taciz
+*   Başkalarının açık izni olmadan fiziksel adresleri veya elektronik adresleri gibi özel bilgilerini yayınlamak
+*   Profesyonel bir ortamda makul görülemeyecek diğer davranışlar
+
+## Sorumluluklarımız
+
+Proje yöneticileri, kabul edilebilir davranış standartlarını netleştirmekten sorumludur ve uygunsuz buldukları her türlü davranışa karşılık uygun ve adil düzeltici önlemler alacaklardır.
+
+Proje yöneticileri, bu Davranış Kuralları ile uyumlu olmayan yorumları, commitleri, kodları, wiki düzenlemelerini, issue'ları ve diğer katkıları silme, düzenleme veya reddetme hakkına ve sorumluluğuna sahiptir.
+
+## Kapsam
+
+Bu Davranış Kuralları hem proje alanlarında hem de bir bireyin projeyi veya topluluğunu temsil ettiği kamusal alanlarda geçerlidir.
+
+## Uygulama
+
+Kötüye kullanım, taciz veya diğer kabul edilemez davranış durumları, proje ekibiyle iletişime geçilerek raporlanabilir. Tüm şikayetler incelenecek ve araştırılacak, duruma göre gerekli ve uygun görülen bir yanıtla sonuçlandırılacaktır. Proje ekibi, olayı bildiren kişiye karşı gizliliği korumakla yükümlüdür.
 
 ---
-*Adapted from the [Contributor Covenant](https://www.contributor-covenant.org), version 1.4.*
+*Bu metin, [Contributor Covenant](https://www.contributor-covenant.org) versiyon 1.4'ten uyarlanmıştır.*

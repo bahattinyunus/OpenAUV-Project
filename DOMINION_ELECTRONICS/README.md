@@ -1,23 +1,23 @@
-# DOMINION: ELECTRONICS ⚡
+# DOMINION: ELEKTRONİK ⚡
 
-![Electronics Banner](../_ASSETS/electronics_banner.png)
+![Elektronik Banner](../_ASSETS/electronics_banner.png)
 
-Donanım katmanında hata payı çok düşüktür; su altındaki kısa devre aracın kaybına yol açabilir.
+Aracın "sinir sistemi" burasıdır. Sualtındaki yüksek EMI (Elektromanyetik Parazit) ve kısıtlı güç kaynakları altında kesintisiz veri akışı hedeflenir.
 
-## 🧠 Ana İşlemciler ve Aviyonik
-- **Beyin**: NVIDIA Jetson Nano / Orin (Yapay Zeka ve Görüntü İşleme).
-- **Sinir Sistemi**: Pixhawk veya Arduino/STM32 (Düşük seviyeli motor kontrolü).
-- **Termal Yönetim**: İşlemcilerin ürettiği ısıyı alüminyum gövdeye transfer ederek su soğutmalı radyatör etkisi yaratma.
+## 🧠 1. Ana İşlemciler ve Aviyonik
+- **NVIDIA Jetson / Raspberry Pi**: Üst seviye yapay zeka ve görüntü işleme algoritmaları için.
+- **Pixhawk / STM32**: Gerçek zamanlı motor kontrolü ve sensör okuma görevleri için.
+- **Termal Yönetim**: Kapalı hazne içindeki işlemcilerin gövdeye ısı transferi (Heatsinking).
 
-## 📡 Sensör Sistemi
-- **Barometre (MS5837)**: Milimetrik hassasiyette derinlik (Z ekseni) ölçümü.
-- **IMU (BNO055)**: Jiroskop ve ivmeölçer ile yönelim takibi.
-- **DVL (Doppler Velocity Log)**: Su tabanına ses dalgaları göndererek yere göre gerçek hız ölçümü (GPS olmayan dünyada ana navigasyon).
+## 📡 2. Sensör Sistemleri
+- **Barometre (MS5837)**: Milimetrik hassasiyetle derinlik ölçümü.
+- **IMU**: Aracın oryantasyon ve ivmelenme verileri.
+- **DVL (Doppler Velocity Log)**: Suyun altındaki gerçek hızı ölçen kritik sensör.
 
-## 🛡️ Güvenlik ve Güç Yönetimi
-- **Kill-Switch**: Nem sensörleri sızıntı algıladığı anda ana batarya bağlantısını milisaniyeler içinde kesen acil durum mekanizması.
-- **Akıllı Batarya**: Li-Po 4S-6S piller ve termal izleme.
-- **Sinyal İzolasyonu**: Suyun RF sinyallerini emmesi nedeniyle GPS'siz navigasyon zorunluluğu.
+## 🛡️ 3. Güvenlik ve Güç Yönetimi
+- **Kill-Switch**: Acil durumlarda donanımsal güç kesici mekanizma.
+- **Akıllı Batarya**: Gerilim ve akım izleme ile düşük voltaj koruması.
+- **Sinyal İzolasyonu**: Güç hatları ile veri hatlarının birbirinden izole edilmesi.
 
 ---
-*OpenAUV Engineering Standard - Electronics & Hardware Division*
+*OpenAUV Mühendislik Standartları - Elektronik Aviyonik Bölümü*
