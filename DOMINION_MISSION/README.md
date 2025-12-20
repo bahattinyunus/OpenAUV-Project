@@ -1,14 +1,24 @@
 # DOMINION: MISSION 🏆
 
-Yarışmalarda sadece aracın çalışması yetmez, stratejik puanlama kriterlerine dikkat edilmelidir.
+![Mission Status Badge](https://img.shields.io/badge/Mission-Standard-brightgreen)
 
-## Yarışma Hazırlık Rehberi (TEKNOFEST & MATE ROV)
-- **Kritik Tasarım Raporu (KTR)**: Mühendislik hesaplamalarının dokümantasyonu.
+Yarışmalarda sadece aracın çalışması yetmez; taşıdığı değerli sensörleri ve karmaşık algoritmalardan oluşan "beyni" görev sonunda yüzeye sağlam çıkarmak asıl zaferdir.
 
-## Görev Stratejileri
-- **Otonom Kapı Geçişi**: Kararlı bir derinlik kontrolü şart.
-- **Nesne Bırakma**: Mekanik kollar ve elektromıknatıslar.
-- **Torpido Fırlatma**: Basınçlı hava veya yay mekanizmaları.
+## 🏹 1. Görev Stratejileri
+- **Hassas İcra**: Kapılardan santimetrik payla geçme ve nesne bırakma görevleri için PID kontrol döngülerinin optimizasyonu.
+- **Mekanik Senkronizasyon**: Yazılımın nesneyi merkezlemesi ile mekanik tetikleyicinin (torpido/kol) milisaniyeler içindeki uyumu.
+
+## 🛡️ 2. Hata Yönetimi (Fail-Safe)
+Sualtı robotiklerinde "planlanmasa da olan" durumlar kuraldır:
+- **Watchdog Timer (WDT)**: İşlemci kilitlendiği anda sistemi resetleyen dijital bekçi köpeği.
+- **Fail-Safe Yüzey Protokolü**: Kritik hata durumunda (düşük voltaj, sızıntı) aracın yerini belirten GPS, LED çakar ve akustik pinger aktivasyonu.
+- **Drop Weight**: Mekanik olarak bırakılan ağırlıklarla pozitif batmazlık zorlaması.
+
+## 📋 3. Operasyonel Kontrol Listesi (Checklist)
+Havacılık disiplininde operasyon yönetimi:
+- [ ] **Batarya**: Hücre voltajları dengeli mi?
+- [ ] **Sızdırmazlık**: Konnektörler torklandı mı ve O-ringler yağlandı mı?
+- [ ] **Veri**: SD kart formatlandı mı ve telemetri bağlantısı var mı?
 
 ---
 *OpenAUV Engineering Standard - Strategic Mission Division*

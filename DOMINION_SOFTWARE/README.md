@@ -1,17 +1,25 @@
 # DOMINION: SOFTWARE 💻
 
-Aracın "akıllı" kısmı burada hayat bulur.
+![Software Banner](../_ASSETS/software_banner.png)
 
-## Yazılım Yığını (Software Stack)
-- **OS**: Ubuntu 22.04 LTS + ROS 2 (Robot Operating System).
+Aracın "akıllı" kısmı burada hayat bulur. Sualtı yazılımı, hata payının sıfır olduğu bir "Gerçek Zamanlı" (Real-Time) mimaridir.
 
-## Görüntü İşleme (Perception)
-- **OpenCV**: Renk tabanlı nesne takibi.
-- **YOLOv8/v10**: Sualtı nesne tanıma (Kapılar, torpidolar, işaretçiler).
+## 🕸️ 1. ROS 2 (Robot Operating System) Mimarisi
+Aracın sinir sistemi modüler Node (Düğüm) yapısı üzerine kuruludur:
+- **Modülerlik**: Görüntü işleme, motor sürücü ve sensör okuma düğümleri bağımsız çalışır.
+- **Hata İzolasyonu**: Bir düğüm çöktüğünde sistemin geri kalanı aracı güvenli moda alabilir.
 
-## Navigasyon ve Kontrol
-- **PID Kontrol**: Roll, Pitch, Yaw ve Derinlik stabilizasyonu.
-- **SLAM**: Sualtında haritalama ve lokalizasyon.
+## 🧭 2. Sensör Füzyonu ve Navigasyon
+GPS sinyallerinin santimetreler içinde yok olduğu bir dünyada konumlanma:
+- **Kalman Filtresi**: DVL, IMU ve Barometre verilerini birleştirerek gürültülü verileri temizler ve en yakın doğru konumu tahmin eder.
+- **Dead Reckoning**: Sadece iç sensörlere güvenerek hatasız "ölü hesaplama" algoritmaları.
+
+## 🧠 3. Durum Makinesi (Mission Planner)
+Hiyerarşik karar mekanizması:
+- **STANDBY**: Sızıntı ve batarya kontrolleri.
+- **DIVING**: Hedef derinliğe dinamik kalibrasyonlu iniş.
+- **WAYPOINT_NAV**: Akıntıya rağmen rota takibi.
+- **OBJECT_DETECTION**: YOLO ile otonom nesne tanıma (Kapılar, işaretçiler).
 
 ---
 *OpenAUV Engineering Standard - Software & AI Division*
