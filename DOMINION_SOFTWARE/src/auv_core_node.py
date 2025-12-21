@@ -6,9 +6,10 @@ from enum import Enum
 import sys
 import os
 
-# Internal import for PID
+# Internal import for PID and Utils
 sys.path.append(os.path.dirname(__file__))
 from pid_controller import PIDController
+from sensor_utils import LowPassFilter, pascals_to_meters
 
 class MissionState(Enum):
     STANDBY = 0
@@ -22,22 +23,26 @@ class AUVCoreNode(Node):
     OpenAUV Core Node
     -----------------
     Manages mission states, depth control via PID, and system health.
+    Includes Phase 2.5: Fail-Safe logic and Sensor Filtering.
     """
     def __init__(self):
         super().__init__('auv_core_node')
         
         # Parameters
         self.declare_parameter('mission_name', 'Deep_Search_2025')
-        self.declare_parameter('target_depth', 2.0) # Meters
+        self.declare_parameter('target_depth', 2.0)
+        self.declare_parameter('battery_threshold', 14.5) # Voltage
         
         # State Management
         self.state = MissionState.STANDBY
         
         # PID Controller for Depth
-        # Kp=10.0, Ki=0.1, Kd=5.0 (Tuned for water resistance simulation)
         self.depth_pid = PIDController(kp=15.0, ki=0.5, kd=8.0, 
                                        setpoint=self.get_parameter('target_depth').value,
-                                       output_limits=(-100, 100)) # Thruster %
+                                       output_limits=(-100, 100))
+        
+        # Sensor Filtering
+        self.depth_filter = LowPassFilter(alpha=0.3) # 0.3 for smooth depth
         
         # Publishers
         self.status_pub = self.create_publisher(String, 'auv/status', 10)
@@ -46,23 +51,56 @@ class AUVCoreNode(Node):
         # Subscribers
         self.imu_sub = self.create_subscription(Imu, 'auv/imu', self.imu_callback, 10)
         self.pressure_sub = self.create_subscription(FluidPressure, 'auv/pressure', self.pressure_callback, 10)
+        # Mocking battery/leak via string for demo
+        self.health_sub = self.create_subscription(String, 'auv/health_mock', self.health_callback, 10)
         
         # Timers
         self.timer = self.create_timer(1.0, self.timer_callback)
-        self.control_timer = self.create_timer(0.1, self.control_loop) # 10Hz Control
+        self.control_timer = self.create_timer(0.1, self.control_loop)
         
         self.current_depth = 0.0
-        self.get_logger().info('OpenAUV Core Node initialized. System: STANDBY.')
+        self.battery_voltage = 16.0
+        self.leak_detected = False
+        
+        self.get_logger().info('OpenAUV Core Node 2.5 initialized. Monitoring system health...')
 
     def imu_callback(self, msg):
-        # Placeholder for orientation processing
         pass
 
+    def health_callback(self, msg):
+        # Format: "batt=14.2,leak=0"
+        try:
+            parts = msg.data.split(',')
+            self.battery_voltage = float(parts[0].split('=')[1])
+            self.leak_detected = bool(int(parts[1].split('=')[1]))
+        except:
+            pass
+
     def pressure_callback(self, msg):
-        # Density of fresh water ~997 kg/m^3
-        self.current_depth = (msg.fluid_pressure - 101325.0) / (997 * 9.80665)
+        raw_depth = pascals_to_meters(msg.fluid_pressure)
+        self.current_depth = self.depth_filter.update(raw_depth)
+
+    def check_fail_safes(self):
+        if self.leak_detected:
+            self.get_logger().error("CRITICAL: LEAK DETECTED! Initiating emergency protocol.")
+            return True
+        if self.battery_voltage < self.get_parameter('battery_threshold').value:
+            self.get_logger().warn(f"LOW BATTERY: {self.battery_voltage}V. Surfacing.")
+            return True
+        return False
 
     def control_loop(self):
+        # Fail-Safe check
+        if self.state != MissionState.EMERGENCY and self.check_fail_safes():
+            self.state = MissionState.EMERGENCY
+
+        if self.state == MissionState.EMERGENCY:
+            # Full power to vertical thrusters for surfacing (Negative output often means up in AUVs)
+            msg = Float64()
+            msg.data = -100.0 
+            self.thruster_pub.publish(msg)
+            return
+
         if self.state == MissionState.DIVING or self.state == MissionState.MISSION:
             thruster_output = self.depth_pid.compute(self.current_depth)
             
@@ -70,20 +108,19 @@ class AUVCoreNode(Node):
             msg.data = thruster_output
             self.thruster_pub.publish(msg)
             
-            # Transition logic
             if self.state == MissionState.DIVING and abs(self.current_depth - self.depth_pid.setpoint) < 0.1:
                 self.state = MissionState.MISSION
-                self.get_logger().info("Target depth reached. Transitioning to MISSION state.")
+                self.get_logger().info("Target depth reached.")
 
     def timer_callback(self):
         msg = String()
-        msg.data = f'Mission: {self.get_parameter("mission_name").value} - State: {self.state.name} - Depth: {self.current_depth:.2f}m'
+        health_str = f"Batt: {self.battery_voltage}V | Leak: {'RED' if self.leak_detected else 'OK'}"
+        msg.data = f'[{self.state.name}] Depth: {self.current_depth:.2f}m | {health_str}'
         self.status_pub.publish(msg)
         
-        # Simple auto-start logic for demo
         if self.state == MissionState.STANDBY:
             self.state = MissionState.DIVING
-            self.get_logger().info("Initiating DIVE sequence...")
+            self.get_logger().info("Mission Started: Diving.")
 
 def main(args=None):
     rclpy.init(args=args)

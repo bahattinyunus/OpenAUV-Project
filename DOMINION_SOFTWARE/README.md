@@ -6,7 +6,8 @@
 
 ## ⚙️ 1. Çekirdek Kontrol Mantığı (Core Logic)
 - **[PID Controller](src/pid_controller.py)**: Anti-windup ve clamping özelliklerine sahip, yüksek hassasiyetli kontrol döngüsü.
-- **Mission State Machine**: [auv_core_node.py](src/auv_core_node.py) içerisinde tanımlı hiyerarşik görev yönetimi.
+- **[Sensor Utils](src/sensor_utils.py)**: Basınç gürültüsünü temizleyen Low-Pass Filter (LPF) ve birim dönüşüm araçları.
+- **Safety protocols**: [auv_core_node.py](src/auv_core_node.py) içerisinde entegre sızıntı ve kritik batarya seviyesi takibi.
 
 ## 🕸️ 2. ROS 2 (Robot İşletim Sistemi) Mimarisi
 Aracın sinir sistemi modüler Node (Düğüm) yapısı üzerine kuruludur:

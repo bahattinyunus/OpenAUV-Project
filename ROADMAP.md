@@ -33,8 +33,8 @@ AUV'lerin sadece gözlem yapması değil, nesne taşıma ve kurtarma görevlerin
 ### 🟢 Phase 2: Core Logic (Aktif)
 - [x] **PID Kontrolcü**: Derinlik ve yön koruma için yüksek hassasiyetli PID sınıfları.
 - [x] **Görev Durum Makinesi**: STANDBY, DIVING, MISSION ve EMERGENCY durum yönetimi.
-- [/] **Sensör Entegrasyonu**: Basınç verisiyle gerçek zamanlı derinlik tahmini.
-- [ ] **Hata Yönetimi (Fail-Safe)**: Beklenmedik durumlarda otomatik yüzeye çıkma protokolleri.
+- [x] **Sensör Entegrasyonu**: Basınç verisiyle gerçek zamanlı derinlik tahmini (LPL Filtreli).
+- [x] **Hata Yönetimi (Fail-Safe)**: Sızıntı ve düşük batarya durumunda otomatik yüzeye çıkma protokolleri.
 
 ### FAZ 3: Otonomi ve Algı (2025 Ç2)
 - [ ] YOLOv11 ile su altı nesne tanıma.
