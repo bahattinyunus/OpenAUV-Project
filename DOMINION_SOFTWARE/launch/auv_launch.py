@@ -28,4 +28,12 @@ def generate_launch_description():
             name='navigator',
             output='screen'
         ),
+        # Görsel Algılama (YOLOv11)
+        Node(
+            package='openauv',
+            executable='visual_perception.py',
+            name='vision_engine',
+            output='screen',
+            parameters=[{'confidence_threshold': 0.7}]
+        ),
     ])

@@ -7,6 +7,8 @@
 ## ⚙️ 1. Çekirdek Kontrol Mantığı (Core Logic)
 - **[PID Controller](src/pid_controller.py)**: Anti-windup ve clamping özelliklerine sahip, yüksek hassasiyetli kontrol döngüsü.
 - **[Sensor Utils](src/sensor_utils.py)**: Basınç gürültüsünü temizleyen Low-Pass Filter (LPF) ve birim dönüşüm araçları.
+- **[Visual Perception](src/visual_perception.py)**: YOLOv11 tabanlı, otonom nesne tanıma ve sınıflandırma (Simülasyon).
+- **[Sensor Fusion](src/sensor_fusion.py)**: IMU ve derinlik verilerini birleştirerek `nav_msgs/Odometry` yayınlayan navigasyon çekirdeği.
 - **Safety protocols**: [auv_core_node.py](src/auv_core_node.py) içerisinde entegre sızıntı ve kritik batarya seviyesi takibi.
 
 ## 🕸️ 2. ROS 2 (Robot İşletim Sistemi) Mimarisi

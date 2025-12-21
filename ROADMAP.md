@@ -36,10 +36,11 @@ AUV'lerin sadece gözlem yapması değil, nesne taşıma ve kurtarma görevlerin
 - [x] **Sensör Entegrasyonu**: Basınç verisiyle gerçek zamanlı derinlik tahmini (LPL Filtreli).
 - [x] **Hata Yönetimi (Fail-Safe)**: Sızıntı ve düşük batarya durumunda otomatik yüzeye çıkma protokolleri.
 
-### FAZ 3: Otonomi ve Algı (2025 Ç2)
-- [ ] YOLOv11 ile su altı nesne tanıma.
-- [ ] 3D SLAM (Stereo Kamera & Sonar).
-- [ ] Dinamik engel sakınma (Obstacle Avoidance).
+### FAZ 3: Otonomi ve Algı (Aktif)
+- [x] **YOLOv11 Entegrasyonu**: Sualtı nesne tanıma (Simüle edilmiş Jetson Orin motoru).
+- [x] **Gelişmiş Odometri**: IMU ve Basınç verisiyle gerçek zamanlı otonom konum takibi.
+- [ ] **3D SLAM**: Stereo Kamera & Sonar ile haritalama.
+- [ ] **Engel Sakınma**: Dinamik engel sakınma (Obstacle Avoidance).
 
 ---
 
