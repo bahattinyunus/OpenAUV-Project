@@ -1,32 +1,42 @@
-# DOMINION: GÖREV 🏆
+# DOMINION: GÖREV & OPERASYON 🏆
 
-![Görev Durum Rozeti](https://img.shields.io/badge/Görev-Standart-brightgreen)
+![Görev Banner](../_ASSETS/hero_banner.png)
 
-Yarışmalarda sadece aracın çalışması yetmez; taşıdığı değerli sensörleri ve karmaşık algoritmalardan oluşan "beyni" görev sonunda yüzeye sağlam çıkarmak asıl zaferdir.
+Görev Dominion'u, teknik mükemmelliğin sahaya indiği, strateji ve operasyonel disiplinin yönetildiği "Savaş Odası"dır.
 
-## 🏹 1. Görev Stratejileri
-- **Hassas İcra**: Kapılardan santimetrik payla geçme ve nesne bırakma görevleri için PID kontrol döngülerinin optimizasyonu.
-- **Mekanik Senkronizasyon**: Yazılımın nesneyi merkezlemesi ile mekanik tetikleyicinin (torpido/kol) milisaniyeler içindeki uyumu.
+## 🚩 1. Operasyonel Görev Akışı
 
-## 🛡️ 2. Hata Yönetimi (Fail-Safe)
-Sualtı robotiklerinde "planlanmasa da olan" durumlar kuraldır:
-- **Watchdog Timer (WDT)**: İşlemci kilitlendiği anda sistemi resetleyen dijital bekçi köpeği.
-- **Fail-Safe Yüzey Protokolü**: Kritik hata durumunda (düşük voltaj, sızıntı) aracın yerini belirten GPS, LED çakar ve akustik pinger aktivasyonu.
-- **Bırakma Ağırlığı (Drop Weight)**: Mekanik olarak bırakılan ağırlıklarla pozitif batmazlık zorlaması.
+```mermaid
+graph TD
+    PRE["Pre-Dive Checklist"] --> DEP["Deployment (Suya Bırakma)"]
+    DEP --> AUTO["Autonomous Mission Execution"]
+    AUTO --> FAIL{"Safe-Mode Trigger?"}
+    FAIL -- YES --> EMER["Emergency Surface"]
+    FAIL -- NO --> REC["Recovery (Geri Alma)"]
+    REC --> ANAL["Post-Mission Analysis"]
 
-## 📋 3. Operasyonel Kontrol Listesi (Checklist)
-Sualtı robotiği disiplininde operasyon yönetimi:
-- [ ] **Batarya**: Hücre voltajları dengeli mi?
-- [ ] **Sızdırmazlık**: Konnektörler torklandı mı ve O-ringler yağlandı mı?
-- [ ] **Veri**: SD kart formatlandı mı ve telemetri bağlantısı var mı?
+    style PRE fill:#102233,stroke:#00cec9,stroke-width:2px,color:#fff
+    style AUTO fill:#102233,stroke:#0984e3,stroke-width:2px,color:#fff
+    style EMER fill:#2d3436,stroke:#d63031,stroke-width:3px,color:#fff
+```
+
+## 📋 2. Dalış Öncesi Kritik Kontrol Listesi (Pre-Dive)
+Başarılı bir dalış, karada başlar:
+- [ ] **Sızdırmazlık**: Vakum testi ve O-Ring gözle kontrolü.
+- [ ] **Enerji**: Batarya voltajı > 16V (4S) ve yedek güç sistemleri.
+- [ ] **Haberleşme**: Tether (Eğer varsa) veya Akustik Modem el sıkışması.
+- [ ] **Sensörler**: IMU kalibrasyonu ve Barometre sıfırlama (Lokal atmosfer basıncı).
+
+## 🧭 3. Gövde ve Yük Stratejileri (Tactical)
+Her operasyon farklı bir konfigürasyon gerektirir:
+- **Mapping Mission**: Yüksek çözünürlüklü Sonar ve SLAM odaklı navigasyon.
+- **Object Recovery**: Robot kol (Manipulator) ve hedef odaklı bilgisayarlı görü.
+- **Pipeline Monitoring**: Sürekli hat takibi ve anomali tespiti.
+
+## 📊 4. Operasyon Sonrası Analiz (Log Review)
+- **Data Playback**: ROS 2 Bag dosyalarının incelenmesi.
+- **Error Audit**: Görev sırasında oluşan uyarıların ve PID salınımlarının analizi.
+- **Wear & Tear**: Mekanik yorgunluk ve su sızıntı izi denetimi.
 
 ---
-
-## 🔱 4. Deri̇n Deni̇z Egemenliği (Stratejik Hedefler)
-OpenAUV için görev, sadece parkuru tamamlamak değil, egemenlik alanını otonom olarak genişletmektir.
-- **Kesintisiz Otonomi**: Manuel müdahale olmadan 12+ saat operasyon kabiliyeti.
-- **Akustik Görünmezlik**: Motor gürültüsünü minimize eden akışkan dinamiği.
-- **Veri Güvenliği**: Sualtı iletişiminde uçtan uca şifreleme ve otonom veri imha protokolleri.
-
----
-*OpenAUV Mühendislik Standartları - Stratejik Görev Bölümü*
+*OpenAUV Mühendislik Standartları - Operasyonel Mükemmeliyet Bölümü [EXCELLENCE.md](../EXCELLENCE.md)*

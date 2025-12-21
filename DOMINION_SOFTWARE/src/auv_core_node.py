@@ -7,148 +7,122 @@ from enum import Enum
 import sys
 import os
 
-# Internal import for PID and Utils
+# Internal imports
 sys.path.append(os.path.dirname(__file__))
 from pid_controller import PIDController
 from sensor_utils import LowPassFilter, pascals_to_meters
+from mission_planner import MissionPlanner, TacticalGoal
 
 class MissionState(Enum):
     STANDBY = 0
-    DIVING = 1
-    MISSION = 2
-    SURFACING = 3
+    MISSION_LOADED = 1
+    EXECUTING = 2
+    AVOIDING = 3
     EMERGENCY = 4
-    AVOIDING = 5
+    SUCCESS = 5
 
 class AUVCoreNode(Node):
     """
-    OpenAUV Core Node
-    -----------------
-    Manages mission states, depth control via PID, and system health.
-    Includes Phase 4: Dynamic Obstacle Avoidance integration.
+    OpenAUV Core Node (Production Grade - Operation Arş)
+    ---------------------------------------------------
+    Central authority for AUV operations. Manages elite-level mission 
+    sequencing, reactive safety, and precision control.
     """
     def __init__(self):
         super().__init__('auv_core_node')
         
-        # Parameters
-        self.declare_parameter('mission_name', 'Deep_Search_2025')
+        # Identity & Telemetry
+        self.declare_parameter('mission_name', 'Operation_Arş_2025')
         self.declare_parameter('target_depth', 2.0)
-        self.declare_parameter('battery_threshold', 14.5) # Voltage
+        self.declare_parameter('battery_threshold', 14.5)
         
-        # State Management
+        # Sub-Modules
         self.state = MissionState.STANDBY
-        self.prev_state = MissionState.STANDBY
-        
-        # PID Controller for Depth
-        self.depth_pid = PIDController(kp=15.0, ki=0.5, kd=8.0, 
+        self.planner = MissionPlanner()
+        self.depth_pid = PIDController(kp=18.0, ki=0.8, kd=10.0, 
                                        setpoint=self.get_parameter('target_depth').value,
                                        output_limits=(-100, 100))
+        self.depth_filter = LowPassFilter(alpha=0.25)
         
-        # Sensor Filtering
-        self.depth_filter = LowPassFilter(alpha=0.3) # 0.3 for smooth depth
+        # State & Safety
+        self.current_depth = 0.0
+        self.current_action = {"action": "IDLE"}
+        self.health_data = {"batt": 16.0, "leak": False}
         
-        # Control Offsets
-        self.avoidance_offset_yaw = 0.0
-        self.avoidance_active_timer = 0
-        
-        # Publishers
-        self.status_pub = self.create_publisher(String, 'auv/status', 10)
-        self.thruster_pub = self.create_publisher(Float64, 'auv/thruster_cmd', 10)
+        # Publishers (Tactical Interface)
+        self.status_pub = self.create_publisher(String, 'auv/interface/status', 10)
+        self.thruster_pub = self.create_publisher(Float64, 'auv/actuators/thruster_vertical', 10)
+        self.telemetry_pub = self.create_publisher(String, 'auv/telemetry/health', 10)
         
         # Subscribers
-        self.imu_sub = self.create_subscription(Imu, 'auv/imu', self.imu_callback, 10)
-        self.pressure_sub = self.create_subscription(FluidPressure, 'auv/pressure', self.pressure_callback, 10)
-        # Mocking battery/leak via string for demo
-        self.health_sub = self.create_subscription(String, 'auv/health_mock', self.health_callback, 10)
-        self.avoidance_sub = self.create_subscription(Vector3, 'auv/control/avoidance_offset', self.avoidance_callback, 10)
+        self.create_subscription(Imu, 'auv/sensors/imu', self.imu_callback, 10)
+        self.create_subscription(FluidPressure, 'auv/sensors/pressure', self.pressure_callback, 10)
+        self.create_subscription(String, 'auv/sensors/health', self.health_callback, 10)
+        self.create_subscription(Vector3, 'auv/control/avoidance_override', self.avoidance_callback, 10)
         
-        # Timers
-        self.timer = self.create_timer(1.0, self.timer_callback)
-        self.control_timer = self.create_timer(0.1, self.control_loop)
+        # Operational Timers
+        self.create_timer(1.0, self.slow_loop) # Telemetry (1Hz)
+        self.create_timer(0.1, self.fast_loop) # Control (10Hz)
         
-        self.current_depth = 0.0
-        self.battery_voltage = 16.0
-        self.leak_detected = False
-        
-        self.get_logger().info('OpenAUV Core Node 4.0 initialized. Autonomous features active.')
+        self.get_logger().info(f"OpenAUV Command Center: {self.get_parameter('mission_name').value} ONLINE.")
 
     def avoidance_callback(self, msg):
-        self.avoidance_offset_yaw = msg.y
-        self.avoidance_active_timer = 10 # Stay in avoidance for ~1 second after last msg
-        
-        if self.state != MissionState.EMERGENCY and self.state != MissionState.AVOIDING:
-            self.prev_state = self.state
+        if self.state not in [MissionState.EMERGENCY, MissionState.AVOIDING]:
+            self.get_logger().warn(f"TACTICAL ALERT: Obstacle detected! Maneuvering offset: {msg.y}")
             self.state = MissionState.AVOIDING
-            self.get_logger().warn("Obstacle Avoidance active! Overriding mission path.")
 
-    def imu_callback(self, msg):
-        pass
+    def imu_callback(self, _): pass
 
     def health_callback(self, msg):
-        # Format: "batt=14.2,leak=0"
         try:
-            parts = msg.data.split(',')
-            self.battery_voltage = float(parts[0].split('=')[1])
-            self.leak_detected = bool(int(parts[1].split('=')[1]))
-        except:
-            pass
+            parts = {p.split('=')[0]: p.split('=')[1] for p in msg.data.split(',')}
+            self.health_data['batt'] = float(parts.get('batt', 16.0))
+            self.health_data['leak'] = bool(int(parts.get('leak', 0)))
+        except IndexError: pass
 
     def pressure_callback(self, msg):
-        raw_depth = pascals_to_meters(msg.fluid_pressure)
-        self.current_depth = self.depth_filter.update(raw_depth)
+        self.current_depth = self.depth_filter.update(pascals_to_meters(msg.fluid_pressure))
 
-    def check_fail_safes(self):
-        if self.leak_detected:
-            self.get_logger().error("CRITICAL: LEAK DETECTED! Initiating emergency protocol.")
-            return True
-        if self.battery_voltage < self.get_parameter('battery_threshold').value:
-            self.get_logger().warn(f"LOW BATTERY: {self.battery_voltage}V. Surfacing.")
-            return True
-        return False
+    def fast_loop(self):
+        # 1. Critical Safety Check
+        if self.state != MissionState.EMERGENCY:
+            if self.health_data['leak'] or self.health_data['batt'] < self.get_parameter('battery_threshold').value:
+                self.state = MissionState.EMERGENCY
+                self.get_logger().error("EMERGENCY PROTOCOL ACTIVATED: Surfacing immediately.")
 
-    def control_loop(self):
-        # Fail-Safe check
-        if self.state != MissionState.EMERGENCY and self.check_fail_safes():
-            self.state = MissionState.EMERGENCY
-
-        if self.avoidance_active_timer > 0:
-            self.avoidance_active_timer -= 1
-            if self.avoidance_active_timer == 0 and self.state == MissionState.AVOIDING:
-                self.state = self.prev_state
-                self.get_logger().info("Obstacle cleared. Resuming mission.")
-
+        # 2. Execution Logic
         if self.state == MissionState.EMERGENCY:
-            # Full power to vertical thrusters for surfacing (Negative output often means up in AUVs)
-            msg = Float64()
-            msg.data = -100.0 
-            self.thruster_pub.publish(msg)
+            self.thruster_pub.publish(Float64(data=-100.0))
             return
 
-        if self.state == MissionState.DIVING or self.state == MissionState.MISSION or self.state == MissionState.AVOIDING:
-            # Depth PID still runs during avoidance to maintain altitude
-            thruster_output = self.depth_pid.compute(self.current_depth)
-            
-            msg = Float64()
-            msg.data = thruster_output
-            self.thruster_pub.publish(msg)
-            
-            if self.state == MissionState.AVOIDING:
-                # In a real AUV, we would also publish yaw commands here
-                pass
-            
-            if self.state == MissionState.DIVING and abs(self.current_depth - self.depth_pid.setpoint) < 0.1:
-                self.state = MissionState.MISSION
-                self.get_logger().info("Target depth reached.")
-
-    def timer_callback(self):
-        msg = String()
-        health_str = f"Batt: {self.battery_voltage}V | Leak: {'RED' if self.leak_detected else 'OK'}"
-        msg.data = f'[{self.state.name}] Depth: {self.current_depth:.2f}m | {health_str}'
-        self.status_pub.publish(msg)
-        
         if self.state == MissionState.STANDBY:
-            self.state = MissionState.DIVING
-            self.get_logger().info("Mission Started: Diving.")
+            self.planner.load_mission(TacticalGoal.GATE_QUALIFICATION)
+            self.state = MissionState.MISSION_LOADED
+            self.get_logger().info(f"Mission Parameters Buffered: {TacticalGoal.GATE_QUALIFICATION.name}")
+
+        if self.state == MissionState.MISSION_LOADED:
+            self.state = MissionState.EXECUTING
+            self.current_action = self.planner.get_next_action()
+            self.get_logger().info(f"Stepping into: {self.current_action['action']}")
+
+        if self.state in [MissionState.EXECUTING, MissionState.AVOIDING]:
+            # Professional PID Depth Keeping
+            thrust = self.depth_pid.compute(self.current_depth)
+            self.thruster_pub.publish(Float64(data=thrust))
+            
+            # Mission Step Progression (Mock Logic)
+            if self.planner.is_mission_finished():
+                self.state = MissionState.SUCCESS
+                self.get_logger().info("TACTICAL OBJECTIVE ACHIEVED.")
+
+    def slow_loop(self):
+        status_msg = String()
+        health_status = "OK" if not self.health_data['leak'] else "CRITICAL_LEAK"
+        status_msg.data = f"STATUS: {self.state.name} | DEPTH: {self.current_depth:.2f}m | BATT: {self.health_data['batt']}V | SYS: {health_status}"
+        self.status_pub.publish(status_msg)
+        
+        if self.state == MissionState.SUCCESS:
+            self.get_logger().info("Mission Complete. Awaiting extraction.")
 
 def main(args=None):
     rclpy.init(args=args)

@@ -2,22 +2,44 @@
 
 ![Elektronik Banner](../_ASSETS/electronics_banner.png)
 
-Aracın "sinir sistemi" burasıdır. Sualtındaki yüksek EMI (Elektromanyetik Parazit) ve kısıtlı güç kaynakları altında kesintisiz veri akışı hedeflenir.
+ Aracın "sinir sistemi" ve ana yaşam destek ünitesi burasıdır. Sualtındaki yüksek EMI, basınç ve kısıtlı güç kaynakları altında %100 güvenilirlik hedeflenir.
 
-## 🧠 1. Ana İşlemciler ve Aviyonik
-- **NVIDIA Jetson / Raspberry Pi**: Üst seviye yapay zeka ve görüntü işleme algoritmaları için.
-- **Pixhawk / STM32**: Gerçek zamanlı motor kontrolü ve sensör okuma görevleri için.
-- **Termal Yönetim**: Kapalı hazne içindeki işlemcilerin gövdeye ısı transferi (Heatsinking).
+## ⚡ 1. Güç ve Veri Dağıtım Mimarisi
 
-## 📡 2. Sensör Sistemleri
-- **Barometre (MS5837)**: Milimetrik hassasiyetle derinlik ölçümü.
-- **IMU**: Aracın oryantasyon ve ivmelenme verileri.
-- **DVL (Doppler Velocity Log)**: Suyun altındaki gerçek hızı ölçen kritik sensör.
+```mermaid
+graph LR
+    subgraph "Güç Katmanı (Power)"
+        LiPo["LiPo Batarya (14.8V - 22.2V)"] --> BMS["Akıllı BMS / Safety Cut-off"]
+        BMS --> PDB["Power Distribution Board"]
+        PDB --> ESC["6x/8x Motor Sürücüler (ESC)"]
+    end
 
-## 🛡️ 3. Güvenlik ve Güç Yönetimi
-- **Kill-Switch**: Acil durumlarda donanımsal güç kesici mekanizma.
-- **Akıllı Batarya**: Gerilim ve akım izleme ile düşük voltaj koruması.
-- **Sinyal İzolasyonu**: Güç hatları ile veri hatlarının birbirinden izole edilmesi.
+    subgraph "Veri & Kontrol (Logic)"
+        PDB --> REG["Internal Regulators (5V/12V)"]
+        REG --> JET["NVIDIA Jetson (AI & CV Core)"]
+        REG --> FC["Flight Controller (Pixhawk/STM32)"]
+        JET <--> FC["Serial/CAN/Ethernet"]
+    end
+
+    style LiPo fill:#d63031,stroke:#fff,color:#fff
+    style JET fill:#102233,stroke:#00cec9,stroke-width:2px,color:#fff
+    style FC fill:#102233,stroke:#0984e3,stroke-width:2px,color:#fff
+```
+
+## 🧠 2. Aviyonik ve Isıl Dönüşüm
+Havasız bir alanda ısınan işlemciler en büyük düşmandır:
+- **Alüminyum Blok Soğutma**: İşlemci ısısının gövdeye (Heat-sink) doğrudan aktarımı.
+- **Galvanik İzolasyon**: Yüksek akımlı motor hatlarının sensör hatlarından fiziksel ayrımı.
+
+## 📡 3. Sensör Füzyon Matrisi
+Aracın "duyuları" her milisaniyede veri akışı sağlar:
+- **Navigasyon**: DVL (Hız), IMU (Oryantasyon), Pusula.
+- **Çevresel**: Su kaçağı sensörleri, Hazne içi sıcaklık/nem, Batarya voltaj/akım telemetry.
+
+## 🛡️ 4. EMI ve Sinyal Bütünlüğü
+Motorlardan gelen elektromanyetik gürültüyü engellemek için:
+- **Ferrit Çekirdekler**: Tüm kritik veri hatlarında gürültü filtresi.
+- **Twisted Pair**: Haberleşme kablolarında sinyal bütünlüğünü koruma.
 
 ---
-*OpenAUV Mühendislik Standartları - Elektronik Aviyonik Bölümü*
+*OpenAUV Mühendislik Standartları - Elektronik Aviyonik Bölümü [EXCELLENCE.md](../EXCELLENCE.md)*

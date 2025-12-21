@@ -1,45 +1,25 @@
-# 💎 OpenAUV Excellence Manifesto
+# OpenAUV: MÜHENDİSLİK MÜKEMMELİYET STANDARTLARI 🔱
 
-OpenAUV projesinde "iyi" yeterli değildir. Sualtı robotiğinin acımasız fizik kuralları altında, sadece "mükemmel" olan hayatta kalabilir. Bu döküman, projemizin mühendislik standartlarını ve kalite felsefesini tanımlar.
+OpenAUV projesinde "iyi" yeterli değildir. Sualtı otonom sistemlerinde mükemmeliyet, hayatta kalma şartıdır. Bu doküman, tüm dominionlar için geçerli olan evrensel standartlarımızı belirler.
 
----
+## 🏁 1. Tasarım Felsefesi: "Simplicity is the Ultimate Sophistication"
+- **KISS Prensibi**: Gereksiz karmaşıklıktan kaçınılmalıdır. Her bileşenin tek bir görevi (Single Responsibility) olmalıdır.
+- **Fail-Safe Alpha**: Herhangi bir hata durumunda sistemin varsayılan tepkisi "Güvenli Yüzeye Çıkış" olmalıdır.
+- **Modülerlik**: Mekanik şasiden yazılım kütüphanelerine kadar her şey tak-çalıştır (Plug & Play) mantığıyla tasarlanmalıdır.
 
-## 🏗️ 1. Mühendislik Standartları
+## 🛠️ 2. Donanım ve Mekanik Standartlar
+- **Tolerans Yönetimi**: Mekanik parçalarda kritik ölçüler ±0.05mm toleransla işlenmelidir.
+- **Korozyon Direnci**: Sadece deniz suyuna dayanıklı metaller (Al 6061-T6, Ti Grade 5, 316L SS) ve polimerler kullanılmalıdır.
+- **Kablo Yönetimi**: Sinyal ve güç kabloları fiziksel olarak ayrılmalı, tüm konnektörler IP68+ standartlarında olmalıdır.
 
-### Hassasiyet (Precision)
-- Tüm mekanik parçalar CNC veya hassas lazer kesim ile üretilmelidir.
-- O-Ring kanalları, basınç altında sızdırmazlık sağlamak için mikron düzeyinde toleranslarla tasarlanmalıdır.
+## 💻 3. Yazılım Kalite Protokolleri
+- **ROS 2 Standartları**: Her Node, kendi lifecycle'ını yönetmeli ve sadece gerekli topikleri yayınlamalıdır.
+- **Dokümantasyon**: Kod içi dökümantasyon (Docstrings) zorunludur. Her API, giriş-çıkış ve yan etkileriyle tanımlanmalıdır.
+- **Test Kapsamı**: Kritik kontrol algoritmaları (PID, EKF, Avoidance) simülasyon ortamında en az 100 saatlik "Stress Test"ten geçmelidir.
 
-### Yedeklilik (Redundancy)
-- Kritik sensörler (IMU, Barometre) en az iki adet bulunmalı veya sensör füzyonu ile hatalar minimize edilmelidir.
-- Yazılımsal "Watchdog" mekanizmaları, herhangi bir kilitlenme durumunda aracı güvenli moda almalıdır.
-
-### Modülerlik (Modularity)
-- Her "Dominion" (Mekanik, Elektronik, Yazılım) birbirinden bağımsız test edilebilir olmalıdır.
-- Kablolama, "spagetti" karmaşasından uzak, terminal blokları ve profesyonel konnektörler ile yönetilmelidir.
-
----
-
-## 🎨 2. Görsel ve Yapısal Disiplin
-
-### Kod Kalitesi
-- Tüm Python kodları **PEP 8**, C++ kodları ise **Google C++ Style Guide** ile uyumlu olmalıdır.
-- Kodlar "kendi kendini açıklayan" (self-documenting) yapıda olmalı, karmaşık mantıklar mutlaka yorum satırları ile desteklenmelidir.
-
-### Dökümantasyon Disiplini
-- Her yeni özellik, dökümante edilmeden "tamamlanmış" sayılmaz.
-- README dosyaları sadece "ne olduğunu" değil, "neden o şekilde yapıldığını" (rationale) anlatmalıdır.
+## ⚖️ 4. Güvenlik ve Risk Yönetimi (Operational Safety)
+- **Redundant Systems**: Kritik sensörler (IMU, Derinlik) gerekirse yedekli (Redundant) çalışmalıdır.
+- **Log Integrity**: Her görev, milisaniye hassasiyetinde kaydedilmeli ve operasyon sonrası otomatik olarak analiz edilmelidir.
 
 ---
-
-## 🔱 3. Sualtı Egemenliği ve Etik
-
-- **Açık Kaynak Ruhu**: Bilgi paylaştıkça çoğalır. Geliştirdiğimiz her algoritma, topluluğun bir adım ileri gitmesi içindir.
-- **Sürdürülebilirlik**: Sualtı ekosistemine zarar vermeyen malzemeler ve düşük karbon ayak izli üretim süreçleri teşvik edilir.
-
-> **"Kusursuzluk, eklenecek bir şey kalmadığında değil, çıkarılacak bir şey kalmadığında elde edilmiştir."**
-
----
-<div align="center">
-  <sub>OpenAUV Excellence Standard v1.0</sub>
-</div>
+*OpenAUV - Geleceğin Sualtı Teknolojileri İçin Standart Belirleyici*
