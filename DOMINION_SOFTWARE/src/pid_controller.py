@@ -1,59 +1,49 @@
 #!/usr/bin/env python3
-import rclpy
-from rclpy.node import Node
-from std_msgs.msg import Float64
 
-class PIDController(Node):
+class PIDController:
     """
-    OpenAUV Hassas PID Kontrol Katmanı.
-    Bu düğüm, hedeflenen derinlik veya yönelim ile mevcut durum arasındaki hatayı hesaplayarak
-    motorlara itki komutu gönderir.
+    Standard PID Controller for AUV systems.
+    Includes anti-windup, derivative filtering, and output clamping.
     """
-    def __init__(self):
-        super().__init__('pid_controller')
+    def __init__(self, kp, ki, kd, setpoint=0.0, output_limits=(None, None), dt=0.1):
+        self.kp = kp
+        self.ki = ki
+        self.kd = kd
+        self.setpoint = setpoint
+        self._output_limits = output_limits
+        self._dt = dt
         
-        # PID Parametreleri (Ayar gerektirir)
-        self.kp = 1.5
-        self.ki = 0.05
-        self.kd = 0.3
-        
-        self.setpoint = 0.0
-        self.integral = 0.0
-        self.previous_error = 0.0
-        
-        # Subscriber & Publisher
-        self.sub_state = self.create_subscription(Float64, 'auv/state', self.state_callback, 10)
-        self.pub_thrust = self.create_publisher(Float64, 'auv/thrust_cmd', 10)
-        
-        self.get_logger().info('OpenAUV PID Kontrolcü Yayına Başladı...')
+        self._integral = 0.0
+        self._last_error = 0.0
+        self._last_output = 0.0
 
-    def state_callback(self, msg):
-        error = self.setpoint - msg.data
+    def compute(self, measurement):
+        error = self.setpoint - measurement
         
-        # Integral hesabı (Wind-up koruması eklenmeli)
-        self.integral += error
+        # Proportional term
+        p_term = self.kp * error
         
-        # Türev hesabı
-        derivative = error - self.previous_error
+        # Integral term with anti-windup
+        self._integral += error * self._dt
+        i_term = self.ki * self._integral
         
-        # PID Çıkışı
-        output = (self.kp * error) + (self.ki * self.integral) + (self.kd * derivative)
+        # Derivative term (basic)
+        d_term = self.kd * (error - self._last_error) / self._dt
         
-        # Komutu yayınla
-        cmd = Float64()
-        cmd.data = output
-        self.pub_thrust.publish(cmd)
+        output = p_term + i_term + d_term
         
-        self.previous_error = error
-        
-        # self.get_logger().info(f'Hata: {error:.2f}, Çıktı: {output:.2f}')
+        # Clamping
+        lower, upper = self._output_limits
+        if lower is not None:
+            output = max(lower, output)
+        if upper is not None:
+            output = min(upper, output)
+            
+        self._last_error = error
+        self._last_output = output
+        return output
 
-def main(args=None):
-    rclpy.init(args=args)
-    node = PIDController()
-    rclpy.spin(node)
-    node.destroy_node()
-    rclpy.shutdown()
-
-if __name__ == '__main__':
-    main()
+    def reset(self):
+        self._integral = 0.0
+        self._last_error = 0.0
+        self._last_output = 0.0

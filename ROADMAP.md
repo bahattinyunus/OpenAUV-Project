@@ -30,10 +30,11 @@ AUV'lerin sadece gözlem yapması değil, nesne taşıma ve kurtarma görevlerin
 - ✅ ROS 2 temel paket yapılandırması.
 - ✅ Teknik manifestonun yayınlanması.
 
-### FAZ 2: İleri Sensör Füzyonu (2025 Ç1)
-- [ ] EKF (Genişletilmiş Kalman Filtresi) optimizasyonu.
-- [ ] DVL ve Görsel Odometri füzyonu.
-- [ ] Akustik modem desteği.
+### 🟢 Phase 2: Core Logic (Aktif)
+- [x] **PID Kontrolcü**: Derinlik ve yön koruma için yüksek hassasiyetli PID sınıfları.
+- [x] **Görev Durum Makinesi**: STANDBY, DIVING, MISSION ve EMERGENCY durum yönetimi.
+- [/] **Sensör Entegrasyonu**: Basınç verisiyle gerçek zamanlı derinlik tahmini.
+- [ ] **Hata Yönetimi (Fail-Safe)**: Beklenmedik durumlarda otomatik yüzeye çıkma protokolleri.
 
 ### FAZ 3: Otonomi ve Algı (2025 Ç2)
 - [ ] YOLOv11 ile su altı nesne tanıma.
