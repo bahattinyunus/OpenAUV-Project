@@ -41,5 +41,14 @@ Motorlardan gelen elektromanyetik gürültüyü engellemek için:
 - **Ferrit Çekirdekler**: Tüm kritik veri hatlarında gürültü filtresi.
 - **Twisted Pair**: Haberleşme kablolarında sinyal bütünlüğünü koruma.
 
+## 📊 5. AVİYONİK SPESİFİKASYON MATRİSİ
+
+| Bileşen | Detay | Protokol | Güvenlik |
+| :--- | :--- | :--- | :--- |
+| **Ana İşlemci** | NVIDIA Jetson Orin Nano | PCIe / USB 3.2 | Termal Throttling |
+| **Kontrolcü** | STM32H7 / Pixhawk Blue | CAN Bus / UART | Galvanik İzole |
+| **Navigasyon** | DVL + 9-DoF IMU | SPI / Ethernet | Redundant Data |
+| **Güç Hattı** | 50A Peak PDB | Opto-isolated | Fuse Protection |
+
 ---
 *OpenAUV Mühendislik Standartları - Elektronik Aviyonik Bölümü [EXCELLENCE.md](../EXCELLENCE.md)*

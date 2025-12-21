@@ -98,61 +98,86 @@ OpenAUV'nin mimari DNA'sı üç sarsılmaz sütun üzerine kurulmuştur:
 
 ---
 
-## OpenAUV: OTONOM SUALTI ARACI EKOSİSTEMİ 🔱
+## OpenAUV: ELITE AUTONOMOUS UNDERWATER ECOSYSTEM 🔱
 
-![Hero Banner](_ASSETS/hero_banner.png)
+![Tactical Hero Banner](_ASSETS/hero_banner_tactical.png)
+
+<div align="center">
 
 [![ROS 2](https://img.shields.io/badge/ROS2-Humble%20%7C%20Iron-blue?style=for-the-badge&logo=ros)](https://docs.ros.org/)
 [![NVIDIA Jetson](https://img.shields.io/badge/AI-NVIDIA%20Jetson%20Orin-green?style=for-the-badge&logo=nvidia)](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/)
-[![Mavi Vatan](https://img.shields.io/badge/Mission-Mavi%20Vatan-0984e3?style=for-the-badge)](https://github.com/bahattinyunus/auv)
-[![License](https://img.shields.io/badge/License-MIT-gold?style=for-the-badge)](LICENSE)
+[![Tactical Level](https://img.shields.io/badge/Tactical-Level%204.0-d63031?style=for-the-badge)](https://github.com/bahattinyunus/auv)
+[![Engineering](https://img.shields.io/badge/Engineering-Masterpiece-gold?style=for-the-badge)](EXCELLENCE.md)
 
-OpenAUV, yeni nesil sualtı otonom sistemleri için geliştirilmiş, yüksek performanslı ve modüler bir mühendislik platformudur. "Mavi Vatan" vizyonuyla, derinliklerin keşfi ve savunması için gereken tüm disiplinleri (Mekanik, Elektronik, Yazılım) tek bir çatı altında birleştirir.
+</div>
 
-## 🎮 COMMAND CENTER: SİSTEM DOMINIONLARI
-
-Dünya standartlarında bir AUV projesi, kusursuz bir entegrasyon gerektirir:
-
-| Dominion | Odak Alanı | Temantik |
-| :--- | :--- | :--- |
-| [**🏗️ MEKANİK**](DOMINION_MECHANICAL) | Basınç Haznesi, CFD, Statik Stabilite | [İncele](DOMINION_MECHANICAL/README.md) |
-| [**⚡ ELEKTRONİK**](DOMINION_ELECTRONICS) | Güç Dağıtımı, Aviyonik, Sensör Füzyon | [İncele](DOMINION_ELECTRONICS/README.md) |
-| [**🧠 YAZILIM**](DOMINION_SOFTWARE) | ROS 2 Core, Otonomi, YOLO Perception | [İncele](DOMINION_SOFTWARE/README.md) |
-| [**🚩 GÖREV**](DOMINION_MISSION) | Taktiksel Planlama, Operasyonel Saha | [İncele](DOMINION_MISSION/README.md) |
+OpenAUV, modern denizcilik ve robotik mühendisliğinin sınırlarını zorlayan, yüksek hiyerarşili otonomi ve reaktif güvenlik odaklı bir sualtı ekosistemidir. Bu depo, bir mühendisin "Mavi Vatan" vizyonuyla inşa ettiği stratejik bir teknoloji kalesidir.
 
 ---
 
-## 🚀 ÖNE ÇIKAN TEKNOLOJİK YETENEKLER
+## 🎮 MISSION TERMINAL: SYSTEM DOMINIONS
 
-- **[Yüksek Hiyerarşili Otonomi](DOMINION_SOFTWARE/src/mission_planner.py)**: Taktiksel hedefleri (Kapı geçişi, hat takibi) otomatik olarak sekanslayan akıllı görev planlayıcı.
-- **[Reaktif Engel Sakınma](DOMINION_SOFTWARE/src/obstacle_avoidance.py)**: YOLOv11 verileriyle milisaniyeler içinde dinamik rota düzeltme yeteneği.
-- **[Hidrostatik Mükemmeliyet](EXCELLENCE.md)**: ±0.1m hassasiyetle derinlik tutma (PID) ve pasif kararlı mekanik dizayn.
-- **[Fail-Safe Alpha](DOMINION_SOFTWARE/src/auv_core_node.py)**: Sızıntı ve düşük enerji durumlarında tetiklenen "Güvenli Yüzeye Çıkış" protokolleri.
+Dünya standartlarında bir AUV ekosistemi, mükemmel bir interdisipliner uyum gerektirir:
 
-## 🛠️ GELİŞTİRİCİ BAŞLANGIÇ REHBERİ
+| Dominion | Capability Focus | Engineering Status |
+| :--- | :--- | :--- |
+| [**🏗️ MECHANICAL**](DOMINION_MECHANICAL) | Pressure Hull, CFD, Stability | `STRUCTURAL_READY` |
+| [**⚡ ELECTRONICS**](DOMINION_ELECTRONICS) | Power Matrix, Avionics Stack | `SYSTEMS_ONLINE` |
+| [**🧠 SOFTWARE**](DOMINION_SOFTWARE) | ROS 2 Elite, YOLO Perception | `LOGIC_ACTIVE` |
+| [**🚩 MISSION**](DOMINION_MISSION) | Tactical Ops, Pre-Dive Protocols | `DEPLOYMENT_READY` |
 
-### Gereksinimler
-- Ubuntu 22.04 LTS
-- ROS 2 Humble / Iron
-- Python 3.10+ & OpenCV
+---
 
-### Kurulum ve Çalıştırma
+## 🛰️ TACTICAL ARCHITECTURE OVERVIEW
+
+Sistemin karar verici mekanizması, çok katmanlı bir hiyerarşi ile yönetilir:
+
+```mermaid
+graph LR
+    subgraph "Perception Layer"
+        VIS["YOLO Engine"] --> SNS["Sensor Fusion"]
+        SNS --> CTL["Tactical Controller"]
+    end
+
+    subgraph "Decision Matrix"
+        MPL["Mission Planner"] <--> CTL
+        CTL --> SAFE{"Fail-Safe Alpha"}
+    end
+
+    subgraph "Execution Layer"
+        SAFE -- OK --> THR["Thruster Matrix"]
+        SAFE -- FAIL --> EMER["Emergency Surface"]
+    end
+
+    style CTL fill:#102233,stroke:#0984e3,stroke-width:2px,color:#fff
+    style VIS fill:#102233,stroke:#00cec9,stroke-width:2px,color:#fff
+    style EMER fill:#2d3436,stroke:#d63031,stroke-width:3px,color:#fff
+```
+
+## 🚀 ELITE TECHNOLOGIES
+
+- **Autonomous Tactical Sequencing**: [Mission Planner](DOMINION_SOFTWARE/src/mission_planner.py) ile karmaşık görevlerin (Arama, Tanılama, Eylem) otomatik yönetimi.
+- **Reactive Steering Logic**: [Obstacle Avoidance](DOMINION_SOFTWARE/src/obstacle_avoidance.py) ile milisaniye hassasiyetinde engel sakınma manevraları.
+- **Hydrostatic Precision**: [PID Controller](DOMINION_SOFTWARE/src/pid_controller.py) ve [Low-Pass Filters](DOMINION_SOFTWARE/src/sensor_utils.py) ile kusursuz derinlik ve oryantasyon tutma.
+- **Fail-Safe Integrity**: [AUV Core Node](DOMINION_SOFTWARE/src/auv_core_node.py) üzerinde entegre edilmiş, her türlü sızıntı ve voltaj düşümüne karşı "Red-Alert" protokolleri.
+
+---
+
+## 🛠️ OPERATIONAL SETUP
+
 ```bash
-# Repo'yu klonlayın
-git clone https://github.com/bahattinyunus/auv.git
+# Repository Initialization
+git clone https://github.com/bahattinyunus/auv.git && cd auv
 
-# Bağımlılıkları yükleyin
+# Dependency Deployment
 rosdep install --from-paths src --ignore-src -r -y
 
-# Sistemi ateşleyin (Launch)
+# Mission Ignition
 ros2 launch openauv auv_launch.py
 ```
 
-## 🗺️ STRATEJİK YOL HARİTASI
-Projenin gelişim evrelerini ve gelecek vizyonunu [**ROADMAP.md**](ROADMAP.md) üzerinden takip edebilirsiniz.
-
 ---
-*Gelecek Derinliklerde, Vizyonumuz Arşta.* [**Mühendislik Standartları (EXCELLENCE.md)**](EXCELLENCE.md)
+*Gelecek Derinliklerde, Vizyonumuz Arşta.* [**Engineering Standards (EXCELLENCE.md)**](EXCELLENCE.md) | [**Roadmap**](ROADMAP.md)
 
 ## 🛰️ Tactical Architecture (Sistem Mimarisi)
 
