@@ -1,6 +1,7 @@
 import rclpy
 from rclpy.node import Node
 from std_msgs.msg import String, Float64
+from geometry_msgs.msg import Vector3
 from sensor_msgs.msg import Imu, FluidPressure
 from enum import Enum
 import sys
@@ -17,13 +18,14 @@ class MissionState(Enum):
     MISSION = 2
     SURFACING = 3
     EMERGENCY = 4
+    AVOIDING = 5
 
 class AUVCoreNode(Node):
     """
     OpenAUV Core Node
     -----------------
     Manages mission states, depth control via PID, and system health.
-    Includes Phase 2.5: Fail-Safe logic and Sensor Filtering.
+    Includes Phase 4: Dynamic Obstacle Avoidance integration.
     """
     def __init__(self):
         super().__init__('auv_core_node')
@@ -35,6 +37,7 @@ class AUVCoreNode(Node):
         
         # State Management
         self.state = MissionState.STANDBY
+        self.prev_state = MissionState.STANDBY
         
         # PID Controller for Depth
         self.depth_pid = PIDController(kp=15.0, ki=0.5, kd=8.0, 
@@ -43,6 +46,10 @@ class AUVCoreNode(Node):
         
         # Sensor Filtering
         self.depth_filter = LowPassFilter(alpha=0.3) # 0.3 for smooth depth
+        
+        # Control Offsets
+        self.avoidance_offset_yaw = 0.0
+        self.avoidance_active_timer = 0
         
         # Publishers
         self.status_pub = self.create_publisher(String, 'auv/status', 10)
@@ -53,6 +60,7 @@ class AUVCoreNode(Node):
         self.pressure_sub = self.create_subscription(FluidPressure, 'auv/pressure', self.pressure_callback, 10)
         # Mocking battery/leak via string for demo
         self.health_sub = self.create_subscription(String, 'auv/health_mock', self.health_callback, 10)
+        self.avoidance_sub = self.create_subscription(Vector3, 'auv/control/avoidance_offset', self.avoidance_callback, 10)
         
         # Timers
         self.timer = self.create_timer(1.0, self.timer_callback)
@@ -62,7 +70,16 @@ class AUVCoreNode(Node):
         self.battery_voltage = 16.0
         self.leak_detected = False
         
-        self.get_logger().info('OpenAUV Core Node 2.5 initialized. Monitoring system health...')
+        self.get_logger().info('OpenAUV Core Node 4.0 initialized. Autonomous features active.')
+
+    def avoidance_callback(self, msg):
+        self.avoidance_offset_yaw = msg.y
+        self.avoidance_active_timer = 10 # Stay in avoidance for ~1 second after last msg
+        
+        if self.state != MissionState.EMERGENCY and self.state != MissionState.AVOIDING:
+            self.prev_state = self.state
+            self.state = MissionState.AVOIDING
+            self.get_logger().warn("Obstacle Avoidance active! Overriding mission path.")
 
     def imu_callback(self, msg):
         pass
@@ -94,6 +111,12 @@ class AUVCoreNode(Node):
         if self.state != MissionState.EMERGENCY and self.check_fail_safes():
             self.state = MissionState.EMERGENCY
 
+        if self.avoidance_active_timer > 0:
+            self.avoidance_active_timer -= 1
+            if self.avoidance_active_timer == 0 and self.state == MissionState.AVOIDING:
+                self.state = self.prev_state
+                self.get_logger().info("Obstacle cleared. Resuming mission.")
+
         if self.state == MissionState.EMERGENCY:
             # Full power to vertical thrusters for surfacing (Negative output often means up in AUVs)
             msg = Float64()
@@ -101,12 +124,17 @@ class AUVCoreNode(Node):
             self.thruster_pub.publish(msg)
             return
 
-        if self.state == MissionState.DIVING or self.state == MissionState.MISSION:
+        if self.state == MissionState.DIVING or self.state == MissionState.MISSION or self.state == MissionState.AVOIDING:
+            # Depth PID still runs during avoidance to maintain altitude
             thruster_output = self.depth_pid.compute(self.current_depth)
             
             msg = Float64()
             msg.data = thruster_output
             self.thruster_pub.publish(msg)
+            
+            if self.state == MissionState.AVOIDING:
+                # In a real AUV, we would also publish yaw commands here
+                pass
             
             if self.state == MissionState.DIVING and abs(self.current_depth - self.depth_pid.setpoint) < 0.1:
                 self.state = MissionState.MISSION

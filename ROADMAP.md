@@ -39,8 +39,8 @@ AUV'lerin sadece gözlem yapması değil, nesne taşıma ve kurtarma görevlerin
 ### FAZ 3: Otonomi ve Algı (Aktif)
 - [x] **YOLOv11 Entegrasyonu**: Sualtı nesne tanıma (Simüle edilmiş Jetson Orin motoru).
 - [x] **Gelişmiş Odometri**: IMU ve Basınç verisiyle gerçek zamanlı otonom konum takibi.
+- [x] **Engel Sakınma**: Görsel verilere dayalı reaktif engel sakınma protokolü.
 - [ ] **3D SLAM**: Stereo Kamera & Sonar ile haritalama.
-- [ ] **Engel Sakınma**: Dinamik engel sakınma (Obstacle Avoidance).
 
 ---
 

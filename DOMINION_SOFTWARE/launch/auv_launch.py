@@ -36,4 +36,12 @@ def generate_launch_description():
             output='screen',
             parameters=[{'confidence_threshold': 0.7}]
         ),
+        # Engel Sakınma (Obstacle Avoidance)
+        Node(
+            package='openauv',
+            executable='obstacle_avoidance.py',
+            name='pilot_assistant',
+            output='screen',
+            parameters=[{'safety_margin_px': 120.0}]
+        ),
     ])
