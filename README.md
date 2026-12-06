@@ -309,3 +309,7 @@ C: Basınç altında kendini mühürleyen çift katmanlı O-Ring dizilimi ve haz
   <br>
   <sub>Mavi Vatan'da ❤️ ile tasarlandı.</sub>
 </div>
+
+<p align="center">
+  <sub>Design by <strong>Arat Dynamics</strong></sub>
+</p>
